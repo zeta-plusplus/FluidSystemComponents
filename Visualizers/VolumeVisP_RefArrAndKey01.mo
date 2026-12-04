@@ -80,8 +80,6 @@ equation
     ports[i].Xi_outflow = medium.Xi;
   end for;
   
-  
-  
   annotation(
     defaultComponentName = "Vol_pVis",
     Icon(coordinateSystem(preserveAspectRatio = false), 

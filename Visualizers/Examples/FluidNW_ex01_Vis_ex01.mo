@@ -19,7 +19,7 @@ model FluidNW_ex01_Vis_ex01
   //Modelica.Units.SI.MassFlowRate m_flow;
   VolumeVisP_RefArrAndKey01 Vol_pVis_1_1(nPorts = 3, redeclare package Medium = fluid1, varVector = combiTimeTable1.y, stringVector = combiTimeTable1.y_column, keyString = "vol_1_1.medium.p", pContourMin = pContourMin, pContourMax = pContourMax) annotation(
     Placement(transformation(origin = {-38, -9}, extent = {{-10, -10}, {10, 10}})));
-  Utilities.CombiTimeTableAll00 combiTimeTable1(nColMax = 849, strFileName = "modelica://FluidSystemComponents/Visualizers/Examples/ex_FluidNW_ex01_v001_res.csv", timeEvents = Modelica.Blocks.Types.TimeEvents.NoTimeEvents) annotation(
+  Utilities.CombiTimeTableAll00 combiTimeTable1(nColMax = 24, strFileName = "modelica://FluidSystemComponents/Visualizers/Examples/ex_FluidNW_ex01_v001_res.csv", timeEvents = Modelica.Blocks.Types.TimeEvents.NoTimeEvents) annotation(
     Placement(transformation(origin = {-62, 80}, extent = {{-10, -10}, {10, 10}})));
   VolumeVisP_RefArrAndKey00 Vol_pVis_1_2(redeclare package Medium = fluid1, keyString = "vol_1_2.medium.p", nPorts = 3, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y) annotation(
     Placement(transformation(origin = {4, -10}, extent = {{-10, -10}, {10, 10}})));
