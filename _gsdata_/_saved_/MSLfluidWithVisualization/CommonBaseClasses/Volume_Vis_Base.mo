@@ -25,8 +25,7 @@ model Volume_Vis_Base
   //----------------------------------------
   Real vecRGB[3];
   units.Pressure pVis;
-  units.Pressure pMinContour;
-  units.Pressure pMaxContour;
+  
 equation
 
   annotation(

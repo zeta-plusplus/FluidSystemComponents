@@ -117,7 +117,9 @@ model CombiTimeTableAll00
         extrapolation,
         shiftTime/timeScale,
         if smoothness == Modelica.Blocks.Types.Smoothness.LinearSegments then timeEvents elseif smoothness == Modelica.Blocks.Types.Smoothness.ConstantSegments then Modelica.Blocks.Types.TimeEvents.Always else Modelica.Blocks.Types.TimeEvents.NoTimeEvents,
-        if tableOnFile then verboseRead else false) "External table object";
+        if tableOnFile then verboseRead else false,
+        strDelim,
+        nHeaderLines) "External table object";
   
   //
   
@@ -208,7 +210,9 @@ initial equation
         extrapolation,
         shiftTime/timeScale,
         if smoothness == Modelica.Blocks.Types.Smoothness.LinearSegments then timeEvents elseif smoothness == Modelica.Blocks.Types.Smoothness.ConstantSegments then Modelica.Blocks.Types.TimeEvents.Always else Modelica.Blocks.Types.TimeEvents.NoTimeEvents,
-        if tableOnFile then verboseRead else false);
+        if tableOnFile then verboseRead else false,
+        strDelim,
+        nHeaderLines);
   /**/
   
   //Streams.print("----- end of initial equation -----");
@@ -251,7 +255,9 @@ equation
           extrapolation,
           shiftTime/timeScale,
           if smoothness == Modelica.Blocks.Types.Smoothness.LinearSegments then timeEvents elseif smoothness == Modelica.Blocks.Types.Smoothness.ConstantSegments then Modelica.Blocks.Types.TimeEvents.Always else Modelica.Blocks.Types.TimeEvents.NoTimeEvents,
-          if tableOnFile then verboseRead else false);
+          if tableOnFile then verboseRead else false,
+        strDelim,
+        nHeaderLines);
   
     t_minScaled=Internal.getTimeTableTmin(tableID);
     t_maxScaled=Internal.getTimeTableTmax(tableID);
