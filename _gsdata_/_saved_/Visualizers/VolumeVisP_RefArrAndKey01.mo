@@ -80,17 +80,18 @@ equation
     ports[i].Xi_outflow = medium.Xi;
   end for;
   
-  
-  
   annotation(
     defaultComponentName = "Vol_pVis",
     Icon(coordinateSystem(preserveAspectRatio = false), 
     graphics = {
     
-    Ellipse(fillColor = {0, 85, 255}, fillPattern = FillPattern.Sphere, extent = {{-100, 100}, {100, -100}}), 
+    Ellipse(fillColor = {170, 213, 255}, fillPattern = FillPattern.Sphere, extent = {{-100, 100}, {100, -100}}), 
     
-    Text(origin = {0, 121}, extent = {{-100, 15}, {100, -15}}, textString = DynamicSelect("0.0", String(pVis, sigDigits, 0, true))),
-    Text(origin = {0, 154}, extent = {{-100, 10}, {100, -10}}, textString = "%keyString")}
+    Text(origin = {0, 154}, extent = {{-100, 10}, {100, -10}}, textString = "%keyString"), 
+    
+    Text(origin = {-160, -215}, extent = {{-40, 15}, {40, -15}}, textString = "p=", horizontalAlignment = TextAlignment.Left), 
+    
+    Text(origin = {30, -215}, extent = {{-170, 15}, {170, -15}}, textString = "text", horizontalAlignment = TextAlignment.Left)}
     ));
 
 end VolumeVisP_RefArrAndKey01;
