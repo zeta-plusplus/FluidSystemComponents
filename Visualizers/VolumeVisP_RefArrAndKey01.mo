@@ -19,7 +19,7 @@ model VolumeVisP_RefArrAndKey01
   // parameter
   //----------------------------------------
   parameter Visualizers.Types.SwitchUnitVisPressure switchUnitP = Visualizers.Types.SwitchUnitVisPressure.kPa;
-  parameter String keyString = "" "";
+  parameter String keyString = "aaa";
   parameter Boolean use_HeatTransfer = false "= true to use the HeatTransfer model" annotation(
     Dialog(tab = "Assumptions", group = "Heat transfer"));
   parameter Integer sigDigits(min = 1) = 6 "";
@@ -87,11 +87,12 @@ equation
     
     Ellipse(fillColor = {170, 213, 255}, fillPattern = FillPattern.Sphere, extent = {{-100, 100}, {100, -100}}), 
     
-    Text(origin = {0, 154}, extent = {{-100, 10}, {100, -10}}, textString = "%keyString"), 
+    Text(origin = {0, 180}, extent = {{-200, 20}, {200, -20}}, textString="%{keyString}"), 
     
-    Text(origin = {-160, -240}, extent = {{-40, 20}, {40, -20}}, textString = "p=", horizontalAlignment = TextAlignment.Left), 
+    Text(origin = {40, -220}, extent = {{-30, 20}, {30, -20}}, textString = "p=", horizontalAlignment = TextAlignment.Left), 
     
-    Text(origin = {30, -240}, extent = {{-170, 20}, {170, -20}}, textString=DynamicSelect("0.0", String(pVis, significantDigits=sigDigits)), horizontalAlignment = TextAlignment.Left)}
+    Text(origin = {130, -220}, extent = {{-70, 20}, {70, -20}}, textString=DynamicSelect("0.0", String(pVis, significantDigits=sigDigits)), horizontalAlignment = TextAlignment.Left)
+    }
     ));
 
 end VolumeVisP_RefArrAndKey01;
