@@ -16,22 +16,18 @@ equation
   if (switchUnitP == Visualizers.Types.SwitchUnitVisPressure.kPa) then
     pVis_a = port_a.p/1000.0;
     pVis_b = port_b.p/1000.0;
-    pMinContour = valMin/1000.0;
-    pMaxContour = valMax/1000.0;
   else
     pVis_a = port_a.p;
     pVis_b = port_b.p;
-    pMinContour = valMin;
-    pMaxContour = valMax;
   end if;
   //----------
   delta_p= (pVis_b-pVis_a)/(nMid+1);
-  vecRGB_a = Colors.scalarToColor(pVis_a, pMinContour, pMaxContour, colorMap);
-  vecRGB_b = Colors.scalarToColor(pVis_b, pMinContour, pMaxContour, colorMap);
+  vecRGB_a = Colors.scalarToColor(port_a.p, pContourMin, pContourMax, colorMap);
+  vecRGB_b = Colors.scalarToColor(port_b.p, pContourMin, pContourMax, colorMap);
   
   for i in 1:nMid loop
     pVis_mid[i]= pVis_a + i*delta_p;
-    vecRGB_mid[i,:] = Colors.scalarToColor(pVis_mid[i], pMinContour, pMaxContour, colorMap);
+    vecRGB_mid[i,:] = Colors.scalarToColor(pVis_mid[i], pContourMin, pContourMax, colorMap);
   end for;
   
   //---------------------------------------------

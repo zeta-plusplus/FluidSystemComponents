@@ -25,6 +25,7 @@ model Volume_Vis_Base
   //----------------------------------------
   Real vecRGB[3];
   units.Pressure pVis;
+  units.Temperature Tvis;
   
 equation
 

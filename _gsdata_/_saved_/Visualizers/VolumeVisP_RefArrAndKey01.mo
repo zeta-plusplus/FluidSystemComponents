@@ -60,6 +60,8 @@ equation
   else
     pVis = medium.p;
   end if;
+  
+  Tvis=medium.T;
 //-------------------------
   medium.p = varVector[indexP];
   medium.T = 288.15;

@@ -8,19 +8,20 @@ model ClosedVolume
   //----------------------------------------
   import units = Modelica.Units.SI;
   import Colors = Modelica.Mechanics.MultiBody.Visualizers.Colors;
+  
+  //----------------------------------------
+  // variables
+  //----------------------------------------
+  units.Pressure pVis;
 equation
 //----------
   if (switchUnitP == Visualizers.Types.SwitchUnitVisPressure.kPa) then
     pVis = medium.p/1000.0;
-    pMinContour = valMin/1000.0;
-    pMaxContour = valMax/1000.0;
   else
     pVis = medium.p;
-    pMinContour = valMin;
-    pMaxContour = valMax;
   end if;
 //----------
-  vecRGB = Colors.scalarToColor(pVis, pMinContour, pMaxContour, colorMap);
+  vecRGB = Colors.scalarToColor(medium.p, pContourMin, pContourMax, colorMap);
   
   
   annotation(

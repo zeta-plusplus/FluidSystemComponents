@@ -19,7 +19,7 @@ model ClosedVolume_ex01
   parameter Real arrowMax = 30;
   parameter Integer sigDigit_p=4;
   //--------------------
-  ClosedVolume Volume(nPorts = 2, redeclare package Medium = fluid1, valMin = pContourMin, valMax = pContourMax, use_portsData = false, V = 0.001, sigDigits = sigDigit_p) annotation(
+  ClosedVolume Volume(nPorts = 2, redeclare package Medium = fluid1, pContourMin = pContourMin, pContourMax = pContourMax, use_portsData = false, V = 0.001, sigDigits_p = sigDigit_p) annotation(
     Placement(transformation(origin = {-14, 21}, extent = {{-14, -14}, {14, 14}})));
   Modelica.Fluid.Sources.MassFlowSource_T boundary(nPorts = 1, redeclare package Medium = fluid1, use_m_flow_in = true) annotation(
     Placement(transformation(origin = {-46, 14}, extent = {{-10, -10}, {10, 10}})));

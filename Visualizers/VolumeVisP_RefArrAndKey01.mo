@@ -18,23 +18,16 @@ model VolumeVisP_RefArrAndKey01
   //----------------------------------------
   // parameter
   //----------------------------------------
-  parameter Visualizers.Types.SwitchUnitVisPressure switchUnitP = Visualizers.Types.SwitchUnitVisPressure.kPa;
   parameter String keyString = "aaa";
   parameter Boolean use_HeatTransfer = false "= true to use the HeatTransfer model" annotation(
     Dialog(tab = "Assumptions", group = "Heat transfer"));
-  parameter Integer sigDigits(min = 1) = 6 "";
-  parameter Modelica.Units.SI.Pressure pContourMin = 100000 "";
-  parameter Modelica.Units.SI.Pressure pContourMax = 500000 "";
-  parameter Real colorMap[:, 3] = Colors.ColorMaps.jet() annotation(HideResult = true);
   parameter Integer nPorts = 0 "Number of ports" annotation(
     Evaluate = true,
     Dialog(connectorSizing = true, tab = "General", group = "Ports"));
-  parameter units.Volume fluidVolume = 0.001;
+  parameter units.Volume fluidVolume = 0.001 "no effect on component functionality";
   //----------------------------------------
   // variables
   //----------------------------------------
-  //Real vecRGB[3];
-  //Real pVis;
   Integer indexP;
   Medium.BaseProperties medium;
   Medium.EnthalpyFlowRate ports_H_flow[nPorts];
@@ -42,6 +35,7 @@ model VolumeVisP_RefArrAndKey01
   units.MassFlowRate mb_flow "Mass flows across boundaries";
   units.EnthalpyFlowRate Hb_flow "Enthalpy flow across boundaries or energy source/sink";
   units.HeatFlowRate Qb_flow "Heat flow across boundaries or energy source/sink";
+  units.Pressure pVis;
   //----------------------------------------
   // interface
   //----------------------------------------
@@ -55,7 +49,7 @@ equation
   indexP = FluidSystemComponents.Utilities.f_indexByName00(stringVector, keyString);
 //-------------------------
   vecRGB = Colors.scalarToColor(medium.p, pContourMin, pContourMax, colorMap);
-  if (switchUnitP == Visualizers.Types.SwitchUnitVisPressure.kPa) then
+  if (switchUnitP == FluidSystemComponents.Visualizers.Types.SwitchUnitVisPressure.kPa) then
     pVis = medium.p/1000.0;
   else
     pVis = medium.p;
@@ -87,11 +81,13 @@ equation
     
     Ellipse(fillColor = {170, 213, 255}, fillPattern = FillPattern.Sphere, extent = {{-100, 100}, {100, -100}}), 
     
-    Text(origin = {0, 180}, extent = {{-200, 20}, {200, -20}}, textString="%{keyString}"), 
+    Text(origin = {0, 180}, extent = {{-200, 20}, {200, -20}}, textString="%{keyString}"),
     
-    Text(origin = {40, -220}, extent = {{-30, 20}, {30, -20}}, textString = "p=", horizontalAlignment = TextAlignment.Left), 
+    Text(origin = {-60, -230}, extent = {{-50, 30}, {50, -30}}, textString = "p=", horizontalAlignment = TextAlignment.Right),
     
-    Text(origin = {130, -220}, extent = {{-70, 20}, {70, -20}}, textString=DynamicSelect("0.0", String(pVis, significantDigits=sigDigits)), horizontalAlignment = TextAlignment.Left)
+    Text(origin = {105, -230}, extent = {{-95, 30}, {95, -30}}, textString=DynamicSelect("0.0", String(pVis, significantDigits=sigDigits_p)), horizontalAlignment = TextAlignment.Left)
+    
+    
     }
     ));
 
