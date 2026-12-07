@@ -16,7 +16,7 @@ model MassFlowDisp_RefArrAndKey00
   // parameter
   //----------------------------------------
   parameter String keyString = "aaa";
-  parameter Integer significantDigits_m_flow(min = 1) = 4 "Number of significant digits to be shown";
+  parameter Integer sigDigits_m_flow(min = 1) = 4 "Number of significant digits to be shown";
   //-----
   parameter units.MassFlowRate m_flow_Min = 0.01;
   parameter units.MassFlowRate m_flow_Max = 10;
@@ -69,7 +69,7 @@ equation
       Text(origin = {0, 50}, extent = {{-100, 10}, {100, -10}}, textString = "%{keyString}"), 
       Line(origin = {-0.2, -1.33}, points = {{-100, 0}, {90, 0}}, thickness = DynamicSelect(3, thickArrowFwd), arrow = {Arrow.None, Arrow.Open}, arrowSize = DynamicSelect(14, sizeArrowFwd)), 
       Line(origin = {-180.17, -0.73}, points = {{270, 0}, {90, 0}}, pattern = LinePattern.Dash, thickness = DynamicSelect(0.25, thickArrowBwd), arrow = {Arrow.None, Arrow.Open}, arrowSize = DynamicSelect(0, sizeArrowBwd)), 
-      Text(origin = {-60, -40}, extent = {{-40, 20}, {40, -20}}, textString = "m_flow=", horizontalAlignment = TextAlignment.Left), 
-      Text(origin = {40, -40}, extent = {{-60, 20}, {60, -20}}, textString=DynamicSelect("0.0", String(m_flow_vis, significantDigits=sigDigits)),  horizontalAlignment = TextAlignment.Left)
+      Text(origin = {-50, -80}, extent = {{-50, 20}, {50, -20}}, textString = "m_flow=", horizontalAlignment = TextAlignment.Left), 
+      Text(origin = {53, -82}, extent = {{-47, 18}, {47, -18}}, textString=DynamicSelect("0.0", String(m_flow_vis, significantDigits=sigDigits_m_flow)),  horizontalAlignment = TextAlignment.Left)
       }, coordinateSystem(extent = {{-100, -60}, {100, 60}})));
 end MassFlowDisp_RefArrAndKey00;

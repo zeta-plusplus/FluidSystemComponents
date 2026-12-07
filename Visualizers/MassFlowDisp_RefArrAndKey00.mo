@@ -58,7 +58,7 @@ equation
   m_flow_vis = varVector[index_m_flow];
 //-------------------------
   0 = port_a.m_flow + port_b.m_flow;
-  port_a.m_flow = 0.0;
+  port_a.m_flow = m_flow_vis;
   port_a.h_outflow = inStream(port_b.h_outflow);
   port_b.h_outflow = inStream(port_a.h_outflow);
 //************************************************************
