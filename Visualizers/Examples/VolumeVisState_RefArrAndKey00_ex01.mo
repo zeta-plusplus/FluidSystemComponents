@@ -14,7 +14,7 @@ model VolumeVisState_RefArrAndKey00_ex01
     Placement(transformation(origin = {40, 20}, extent = {{-10, -10}, {10, 10}})));
   Modelica.Blocks.Interaction.Show.RealValue dispTime(significantDigits = 3) annotation(
     Placement(transformation(origin = {39, 62}, extent = {{-9, -6}, {9, 6}})));
-  FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_1_1(redeclare package Medium = fluid1, keyString_p = "vol_1_1.medium.p", nPorts = 3, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, switchVisContour = FluidSystemComponents.Visualizers.Types.SwitchVisState.p, varVector = combiTimeTable1.y, keyString_T = "vol_1_1.medium.T") annotation(
+  FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_stateVis_1_1(redeclare package Medium = fluid1, keyString_p = "vol_1_1.medium.p", pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, switchVisContour = FluidSystemComponents.Visualizers.Types.SwitchVisState.p, varVector = combiTimeTable1.y, keyString_T = "vol_1_1.medium.T") annotation(
     Placement(transformation(origin = {106, 110}, extent = {{-10, -10}, {10, 10}})));
 equation
   dispTime.numberPort = time;
