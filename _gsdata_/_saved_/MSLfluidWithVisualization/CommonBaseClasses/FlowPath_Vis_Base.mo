@@ -11,11 +11,11 @@ model FlowPath_Vis_Base
   //----------------------------------------
   parameter Visualizers.Types.SwitchUnitVisPressure switchUnitP = Visualizers.Types.SwitchUnitVisPressure.kPa annotation(
     Dialog(tab = "Visualization", group = "Pressure"));
-  parameter Integer sigDigits(min = 1) = 6 "" annotation(
+  parameter Integer sigDigits_p(min = 1) = 6 "" annotation(
     Dialog(tab = "Visualization", group = "Pressure"));
-  parameter Real valMin = 100 "" annotation(
+  parameter Modelica.Units.SI.Pressure pContourMin = 100 "" annotation(
     Dialog(tab = "Visualization", group = "Pressure"));
-  parameter Real valMax = 1000 "" annotation(
+  parameter Modelica.Units.SI.Pressure pContourMax = 1000 "" annotation(
     Dialog(tab = "Visualization", group = "Pressure"));
   parameter Real colorMap[:, 3] = Colors.ColorMaps.jet() annotation(
     HideResult = true,
@@ -45,8 +45,6 @@ model FlowPath_Vis_Base
   units.Pressure pVis_b;
   units.Pressure pVis_mid[nMid];
   units.Pressure delta_p;
-  units.Pressure pMinContour;
-  units.Pressure pMaxContour;
   //-----
   String unitStr_m_flow;
   units.MassFlowRate m_flow_vis;
