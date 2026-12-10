@@ -9,17 +9,27 @@ model FlowPath_Vis_Base
   //----------------------------------------
   // parameter
   //----------------------------------------
+  parameter Real colorMap[:, 3] = Colors.ColorMaps.jet() annotation(
+    HideResult = true,
+    Dialog(tab = "Visualization", group = "Icon"));
+  //-----
   parameter Visualizers.Types.SwitchUnitVisPressure switchUnitP = Visualizers.Types.SwitchUnitVisPressure.kPa annotation(
     Dialog(tab = "Visualization", group = "Pressure"));
   parameter Integer sigDigits_p(min = 1) = 6 "" annotation(
     Dialog(tab = "Visualization", group = "Pressure"));
-  parameter Modelica.Units.SI.Pressure pContourMin = 100 "" annotation(
+  parameter Modelica.Units.SI.Pressure pContourMin = 100000 "" annotation(
     Dialog(tab = "Visualization", group = "Pressure"));
-  parameter Modelica.Units.SI.Pressure pContourMax = 1000 "" annotation(
+  parameter Modelica.Units.SI.Pressure pContourMax = 500000 "" annotation(
     Dialog(tab = "Visualization", group = "Pressure"));
-  parameter Real colorMap[:, 3] = Colors.ColorMaps.jet() annotation(
-    HideResult = true,
-    Dialog(tab = "Visualization", group = "Pressure"));
+  //-----
+  parameter FluidSystemComponents.Visualizers.Types.SwitchUnitVisTemperature switchUnitT = FluidSystemComponents.Visualizers.Types.SwitchUnitVisTemperature.K annotation(
+    Dialog(tab = "Visualization", group = "Temperature"));
+  parameter Integer sigDigits_T(min = 1) = 6 "" annotation(
+    Dialog(tab = "Visualization", group = "Temperature"));
+  parameter Modelica.Units.SI.Temperature TcontourMin = 273.15 "" annotation(
+    Dialog(tab = "Visualization", group = "Temperature"));
+  parameter Modelica.Units.SI.Temperature TcontourMax = 373.15 "" annotation(
+    Dialog(tab = "Visualization", group = "Temperature"));
   //-----
   parameter Integer significantDigits_m_flow(min = 1) = 4 "Number of significant digits to be shown" annotation(
     Dialog(tab = "Visualization", group = "mass flow"));
@@ -55,7 +65,7 @@ model FlowPath_Vis_Base
 equation
 
   annotation(
-    Icon(coordinateSystem(extent = {{-120, -100}, {120, 100}}), 
+    Icon(coordinateSystem(extent = {{-120, -100}, {120, 100}},preserveAspectRatio = false), 
     graphics = {
     
     

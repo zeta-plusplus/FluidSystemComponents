@@ -14,12 +14,14 @@ partial model NozzleFlowEquation_base03
     Dialog(tab = "General", group = "For initial convergence"));
   parameter Real PRsmall = 1.00001;
   //-----
+  /*
   parameter Integer significantDigits_m_flow(min = 1) = 4 "Number of significant digits to be shown";
   //-----
   parameter units.MassFlowRate m_flow_Min = 0.001;
   parameter units.MassFlowRate m_flow_Max = 10;
   parameter Real thickArrowMin = 0.001;
   parameter Real thickArrowMax = 40;
+  */
   //----------------------------------------
   // variable
   //----------------------------------------
@@ -123,6 +125,7 @@ equation
     m_flow = 0.0;
   end if;
 //--------------------
+/*
   if (0 <= m_flow) then
     thickArrowFwd = max(thickArrowMin, min(thickArrowMax, thickArrowMin + m_flow*(thickArrowMax - thickArrowMin)/(m_flow_Max - m_flow_Min)));
     sizeArrowFwd = 3.5*thickArrowFwd;
@@ -134,8 +137,17 @@ equation
     thickArrowFwd = 0.0;
     sizeArrowFwd = 0.0;
   end if;
+  */
+
 //************************************************************
+
   annotation(
     defaultComponentName = "restriction",
-    Icon(graphics = {Line(origin = {-2, 45.21}, points = {{-77.9965, 14.7929}, {-47.9965, -15.2071}, {-17.9965, -15.2071}, {22.0035, -15.2071}, {52.0035, -15.2071}, {82.0035, 14.7929}}, thickness = 4), Line(origin = {-2, -45.24}, points = {{-77.9964, -14.7964}, {-47.9964, 15.2036}, {-19.9964, 15.2036}, {22.0036, 15.2036}, {52.0036, 15.2036}, {82.0036, -14.7964}}, thickness = 4), Line(origin = {-2.8, -0.42}, points = {{-100, 0}, {90, 0}}, color = {0, 0, 255}, thickness = DynamicSelect(3, thickArrowFwd), arrow = {Arrow.None, Arrow.Open}, arrowSize = DynamicSelect(14, sizeArrowFwd)), Line(origin = {-177.049, -10.9544}, points = {{270, 0}, {90, 0}}, color = {0, 0, 255}, pattern = LinePattern.Dash, thickness = DynamicSelect(0.25, thickArrowBwd), arrow = {Arrow.None, Arrow.Open}, arrowSize = DynamicSelect(0, sizeArrowBwd)), Text(origin = {0, 85}, extent = {{-100, 11}, {100, -11}}, textString = DynamicSelect("0.0", String(m_flow, significantDigits_m_flow, 0, true))), Text(origin = {20, 60}, extent = {{-20, 6}, {20, -6}}, textString = "kg/s", horizontalAlignment = TextAlignment.Right)}, coordinateSystem(preserveAspectRatio = false, extent = {{-100, -100}, {100, 100}})));
+    Icon(graphics = {Line(origin = {-2, 45.21}, points = {{-77.9965, 14.7929}, {-47.9965, -15.2071}, {-17.9965, -15.2071}, {22.0035, -15.2071}, {52.0035, -15.2071}, {82.0035, 14.7929}}, thickness = 4), Line(origin = {-2, -45.24}, points = {{-77.9964, -14.7964}, {-47.9964, 15.2036}, {-19.9964, 15.2036}, {22.0036, 15.2036}, {52.0036, 15.2036}, {82.0036, -14.7964}}, thickness = 4)}, coordinateSystem(preserveAspectRatio = false, extent = {{-100, -100}, {100, 100}})));
+
+/*
+Line(origin = {-2.8, -0.42}, points = {{-100, 0}, {90, 0}}, color = {0, 0, 255}, thickness = DynamicSelect(3, thickArrowFwd), arrow = {Arrow.None, Arrow.Open}, arrowSize = DynamicSelect(14, sizeArrowFwd)), 
+Line(origin = {-177.049, -10.9544}, points = {{270, 0}, {90, 0}}, color = {0, 0, 255}, pattern = LinePattern.Dash, thickness = DynamicSelect(0.25, thickArrowBwd), arrow = {Arrow.None, Arrow.Open}, arrowSize = DynamicSelect(0, sizeArrowBwd))
+*/
+
 end NozzleFlowEquation_base03;

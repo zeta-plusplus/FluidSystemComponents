@@ -35,7 +35,7 @@ model FluidNW_ex01_v001
   Modelica.Fluid.Sources.Boundary_pT boundary_0_2(redeclare package Medium = fluid1, T = 750, nPorts = 2, p = 100*1000, use_p_in = true) annotation(
     Placement(visible = true, transformation(origin = {0, 124}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   FluidSystemComponents.Compressible.Components.NozzleFlowEquation03 rst_1_1_to_1_2(redeclare package Medium = fluid1, AmechTot_par = Modelica.Constants.pi/4*0.02^2) annotation(
-    Placement(visible = true, transformation(origin = {-60, 34}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Placement(transformation(origin = {-64, 34}, extent = {{-14, -10}, {14, 10}})));
   FluidSystemComponents.Sensor.Monitor_p_kPa_T_K monitorPT_vol(redeclare package Medium = fluid1, significantDigits_T = 5, significantDigits_p = 6) annotation(
     Placement(visible = true, transformation(origin = {-92, 10}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   FluidSystemComponents.Sensor.Monitor_p_kPa_T_K monitorPT_vol1(redeclare package Medium = fluid1, significantDigits_T = 5, significantDigits_p = 6) annotation(
@@ -73,7 +73,7 @@ model FluidNW_ex01_v001
   Modelica.Fluid.Sources.Boundary_pT boundary_1_0(redeclare package Medium = fluid1, T = 700, nPorts = 2, p = 100*1000, use_p_in = true) annotation(
     Placement(visible = true, transformation(origin = {-200, 34}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
   FluidSystemComponents.Compressible.Components.NozzleFlowEquation03 rst_1_0_to_1_1(redeclare package Medium = fluid1, AmechTot_par = Modelica.Constants.pi/4*0.002^2) annotation(
-    Placement(visible = true, transformation(origin = {-170, 34}, extent = {{-10, -10}, {10, 10}}, rotation = 0)));
+    Placement(transformation(origin = {-168, 34}, extent = {{-12, -9}, {12, 9}})));
   FluidSystemComponents.Sensor.Monitor_MassFlow monitorMassFlow_b1000_0(redeclare package Medium = fluid1) annotation(
     Placement(visible = true, transformation(origin = {-140, 34}, extent = {{-8, -8}, {8, 8}}, rotation = 0)));
   Modelica.Fluid.Sources.Boundary_pT boundary_1_4(redeclare package Medium = fluid1, T = 700, nPorts = 2, p = 100*1000, use_p_in = true) annotation(
@@ -120,13 +120,13 @@ equation
   connect(rst_0_2_to_1_2.port_a, boundary_0_2.ports[1]) annotation(
     Line(points = {{10, 94}, {10, 124}}, color = {0, 127, 255}));
   connect(rst_1_1_to_1_2.port_a, vol_1_1.ports[1]) annotation(
-    Line(points = {{-70, 34}, {-110, 34}, {-110, 20}}, color = {0, 127, 255}));
+    Line(points = {{-74, 34}, {-109, 34}, {-109, 20},  {-110, 20}}, color = {0, 127, 255}));
   connect(monitorPT_vol.port, vol_1_1.ports[2]) annotation(
     Line(points = {{-102, 10}, {-110, 10}, {-110, 20}}, color = {0, 127, 255}));
   connect(monitorPT_vol1.port, vol_1_2.ports[1]) annotation(
     Line(points = {{18, 10}, {10, 10}, {10, 20}}, color = {0, 127, 255}));
   connect(rst_1_1_to_1_2.port_b, monitorMassFlow_0_1.port_a) annotation(
-    Line(points = {{-50, 34}, {-40, 34}}, color = {0, 127, 255}));
+    Line(points = {{-54, 34}, {-40, 34}}, color = {0, 127, 255}));
   connect(monitorMassFlow_0_1.port_b, vol_1_2.ports[2]) annotation(
     Line(points = {{-24, 34}, {10, 34}, {10, 20}}, color = {0, 127, 255}));
   connect(monitorMassFlow_b0_0.port_b, vol_1_1.ports[3]) annotation(
@@ -160,9 +160,9 @@ equation
   connect(monitorMassFlow_b1000_0.port_b, vol_1_1.ports[4]) annotation(
     Line(points = {{-132, 34}, {-110, 34}, {-110, 20}}, color = {0, 127, 255}));
   connect(rst_1_0_to_1_1.port_b, monitorMassFlow_b1000_0.port_a) annotation(
-    Line(points = {{-160, 34}, {-148, 34}}, color = {0, 127, 255}));
+    Line(points = {{-159, 34}, {-148, 34}}, color = {0, 127, 255}));
   connect(rst_1_0_to_1_1.port_a, boundary_1_0.ports[1]) annotation(
-    Line(points = {{-180, 34}, {-190, 34}}, color = {0, 127, 255}));
+    Line(points = {{-177, 34}, {-190, 34}}, color = {0, 127, 255}));
   connect(firstOrder_p1000.y, boundary_1_0.p_in) annotation(
     Line(points = {{-220, 53}, {-220, 41}, {-212, 41}}, color = {0, 0, 127}));
   connect(ramp_p1000.y, firstOrder_p1000.u) annotation(

@@ -18,6 +18,8 @@ model Volume_Vis_Base
   parameter Modelica.Units.SI.Pressure pContourMax = 500000 "" annotation(
     Dialog(tab = "Visualization", group = "Pressure"));
   //----------
+  parameter FluidSystemComponents.Visualizers.Types.SwitchUnitVisTemperature switchUnitT = FluidSystemComponents.Visualizers.Types.SwitchUnitVisTemperature.K annotation(
+    Dialog(tab = "Visualization", group = "Temperature"));
   parameter Integer sigDigits_T(min = 1) = 5 "" annotation(
     Dialog(tab = "Visualization", group = "Temperature"));
   parameter Modelica.Units.SI.Temperature TcontourMin = 273.15 "" annotation(

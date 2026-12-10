@@ -38,8 +38,8 @@ model VolumeVisState_RefArrAndKey01
   units.MassFlowRate mb_flow "Mass flows across boundaries";
   units.EnthalpyFlowRate Hb_flow "Enthalpy flow across boundaries or energy source/sink";
   units.HeatFlowRate Qb_flow "Heat flow across boundaries or energy source/sink";
-  units.Pressure pVis;
-  units.Temperature Tvis;
+  units.Pressure pVis(start=1e5);
+  units.Temperature Tvis(start=288.15);
   //----------------------------------------
   // interface
   //----------------------------------------

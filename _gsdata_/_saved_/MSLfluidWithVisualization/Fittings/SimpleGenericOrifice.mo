@@ -1,7 +1,7 @@
 within FluidSystemComponents.MSLfluidWithVisualization.Fittings;
 
 model SimpleGenericOrifice
-  extends FluidSystemComponents.MSLfluidWithVisualization.CommonBaseClasses.FlowPath_Vis_Base;
+  extends FluidSystemComponents.MSLfluidWithVisualization.CommonBaseClasses.FlowPath_Singular_Vis_Base;
   extends Modelica.Fluid.Fittings.SimpleGenericOrifice;
   //----------------------------------------
   // Import
@@ -21,18 +21,13 @@ equation
     pVis_b = port_b.p;
   end if;
   //----------
-  delta_p= (pVis_b-pVis_a)/(nMid+1);
   vecRGB_a = Colors.scalarToColor(port_a.p, pContourMin, pContourMax, colorMap);
   vecRGB_b = Colors.scalarToColor(port_b.p, pContourMin, pContourMax, colorMap);
-  
-  for i in 1:nMid loop
-    pVis_mid[i]= pVis_a + i*delta_p;
-    vecRGB_mid[i,:] = Colors.scalarToColor(pVis_mid[i], pContourMin, pContourMax, colorMap);
-  end for;
   
   //---------------------------------------------
   m_flow_vis=m_flow;
   unitStr_m_flow="kg/s";
+  //---------------
   if(0<=m_flow_vis)then
     thickArrowFwd= max(thickArrowMin, min(thickArrowMax, thickArrowMin + m_flow_vis* (thickArrowMax-thickArrowMin)/(m_flow_Max-m_flow_Min) ));
     sizeArrowFwd= 3.5*thickArrowFwd;

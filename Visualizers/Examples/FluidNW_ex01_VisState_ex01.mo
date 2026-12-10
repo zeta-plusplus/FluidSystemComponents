@@ -7,7 +7,7 @@ model FluidNW_ex01_VisState_ex01
   //--------------------
   package fluid1 = Modelica.Media.Air.DryAirNasa;
   //--------------------
-  parameter FluidSystemComponents.Visualizers.Types.SwitchVisState switchVisContour=FluidSystemComponents.Visualizers.Types.SwitchVisState.T;
+  parameter FluidSystemComponents.Visualizers.Types.SwitchVisState switchVisContour=FluidSystemComponents.Visualizers.Types.SwitchVisState.p;
   parameter units.Pressure pContourMin = 100*1000 "";
   parameter units.Pressure pContourMax = 1000*1000 "";
   parameter units.Temperature TcontourMin(displayUnit  = "K") = 500 "";

@@ -1,0 +1,79 @@
+2026-12-11 00:16:47: Server: SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20
+2026-12-11 00:16:47: Server KEXes: sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,ext-info-s,kex-strict-s-v00@openssh.com
+2026-12-11 00:16:47: Server Host Keys: rsa-sha2-512,rsa-sha2-256,ecdsa-sha2-nistp256,ssh-ed25519
+2026-12-11 00:16:47: Chosen Host Key: ssh-ed25519
+2026-12-11 00:16:47: Ciphers: chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com
+2026-12-11 00:16:47: MACs: umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1
+2026-12-11 00:16:47: Server ext-info: publickey-hostbound@openssh.com: 0
+2026-12-11 00:16:47: Server ext-info: server-sig-algs: ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+2026-12-11 00:16:47: Server ext-info: ping@openssh.com: 0
+2026-12-11 00:16:47: Auth: start: publickey
+2026-12-11 00:16:47: Auth: publickey: no keys available
+2026-12-11 00:16:47: Auth: start: password
+2026-12-11 00:16:48: -- Analysis Started by User Command
+2026-12-11 00:16:48: L: Reading State File C:/Users/grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/_gsdata_/_file_state_v4._gs
+2026-12-11 00:16:49: R: Reading State File sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/_gsdata_/_file_state_v4._gs
+2026-12-11 00:17:19: Changes: 16, Conflicts: 0, CopyTime: 0, FixState: 0, Errors: 0, All: 7185
+2026-12-11 00:17:19: Right to Left: Copy File: 16 
+2026-12-11 00:17:19: == Sync Started by User Command
+2026-12-11 00:17:19: ConnectCloned connected to file:///~grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents
+2026-12-11 00:17:19: ConnectCloned connected to file:///~grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents
+2026-12-11 00:17:19: ConnectCloned connected to file:///~grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents
+2026-12-11 00:17:19: Server: SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20
+2026-12-11 00:17:20: Server: SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20
+2026-12-11 00:17:20: Server: SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20
+2026-12-11 00:17:20: Server KEXes: sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,ext-info-s,kex-strict-s-v00@openssh.com
+2026-12-11 00:17:20: Server Host Keys: rsa-sha2-512,rsa-sha2-256,ecdsa-sha2-nistp256,ssh-ed25519
+2026-12-11 00:17:20: Chosen Host Key: ssh-ed25519
+2026-12-11 00:17:20: Ciphers: chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com
+2026-12-11 00:17:20: MACs: umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1
+2026-12-11 00:17:20: Server KEXes: sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,ext-info-s,kex-strict-s-v00@openssh.com
+2026-12-11 00:17:20: Server Host Keys: rsa-sha2-512,rsa-sha2-256,ecdsa-sha2-nistp256,ssh-ed25519
+2026-12-11 00:17:20: Chosen Host Key: ssh-ed25519
+2026-12-11 00:17:20: Ciphers: chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com
+2026-12-11 00:17:20: MACs: umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1
+2026-12-11 00:17:20: Server KEXes: sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,ext-info-s,kex-strict-s-v00@openssh.com
+2026-12-11 00:17:20: Server Host Keys: rsa-sha2-512,rsa-sha2-256,ecdsa-sha2-nistp256,ssh-ed25519
+2026-12-11 00:17:20: Chosen Host Key: ssh-ed25519
+2026-12-11 00:17:20: Ciphers: chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com
+2026-12-11 00:17:20: MACs: umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1
+2026-12-11 00:17:20: Server ext-info: publickey-hostbound@openssh.com: 0
+2026-12-11 00:17:20: Server ext-info: server-sig-algs: ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+2026-12-11 00:17:20: Server ext-info: ping@openssh.com: 0
+2026-12-11 00:17:20: Server ext-info: publickey-hostbound@openssh.com: 0
+2026-12-11 00:17:20: Server ext-info: server-sig-algs: ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+2026-12-11 00:17:20: Server ext-info: ping@openssh.com: 0
+2026-12-11 00:17:20: Server ext-info: publickey-hostbound@openssh.com: 0
+2026-12-11 00:17:20: Server ext-info: server-sig-algs: ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256
+2026-12-11 00:17:20: Server ext-info: ping@openssh.com: 0
+2026-12-11 00:17:20: Auth: start: publickey
+2026-12-11 00:17:20: Auth: publickey: no keys available
+2026-12-11 00:17:20: Auth: start: password
+2026-12-11 00:17:20: Auth: start: publickey
+2026-12-11 00:17:20: Auth: publickey: no keys available
+2026-12-11 00:17:20: Auth: start: password
+2026-12-11 00:17:20: Auth: start: publickey
+2026-12-11 00:17:20: Auth: publickey: no keys available
+2026-12-11 00:17:20: Auth: start: password
+2026-12-11 00:17:21: GsConnectAndSetRoot1 connected to sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents
+2026-12-11 00:17:21: GsConnectAndSetRoot1 connected to sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents
+2026-12-11 00:17:21: GsConnectAndSetRoot1 connected to sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents
+2026-12-11 00:17:21: Copy Over 'sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/Visualizers/VolumeVisState_RefArrAndKey01.mo' -> 'C:/Users/grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/Visualizers/VolumeVisState_RefArrAndKey01.mo' (5,436)
+2026-12-11 00:17:21: Copy Over 'sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/MSLfluidWithVisualization/CommonBaseClasses/FlowPath_Singular_Vis_Base.mo' -> 'C:/Users/grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/MSLfluidWithVisualization/CommonBaseClasses/FlowPath_Singular_Vis_Base.mo' (3,902)
+2026-12-11 00:17:21: Copy Over 'sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/Visualizers/Examples/FluidNW_ex01_VisState_ex01.mo' -> 'C:/Users/grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/Visualizers/Examples/FluidNW_ex01_VisState_ex01.mo' (10,816)
+2026-12-11 00:17:21: Copy Over 'sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/MSLfluidWithVisualization/Fittings/SimpleGenericOrifice.mo' -> 'C:/Users/grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/MSLfluidWithVisualization/Fittings/SimpleGenericOrifice.mo' (1,787)
+2026-12-11 00:17:21: Copy Over 'sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/MSLfluidWithVisualization/CommonBaseClasses/FlowPath_Vis_Base.mo' -> 'C:/Users/grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/MSLfluidWithVisualization/CommonBaseClasses/FlowPath_Vis_Base.mo' (4,464)
+2026-12-11 00:17:21: Copy Over 'sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/MSLfluidWithVisualization/Fittings/Examples/SimpleGenericOrifice_ex01.mo' -> 'C:/Users/grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/MSLfluidWithVisualization/Fittings/Examples/SimpleGenericOrifice_ex01.mo' (6,157)
+2026-12-11 00:17:21: Copy Over 'sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/MSLfluidWithVisualization/CommonBaseClasses/package.mo' -> 'C:/Users/grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/MSLfluidWithVisualization/CommonBaseClasses/package.mo' (145)
+2026-12-11 00:17:21: Copy Over 'sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/MSLfluidWithVisualization/CommonBaseClasses/package.order' -> 'C:/Users/grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/MSLfluidWithVisualization/CommonBaseClasses/package.order' (75)
+2026-12-11 00:17:21: Copy Over 'sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/MSLfluidWithVisualization/CommonBaseClasses/Tank_Vis_Base.mo' -> 'C:/Users/grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/MSLfluidWithVisualization/CommonBaseClasses/Tank_Vis_Base.mo' (3,230)
+2026-12-11 00:17:21: Copy Over 'sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/MSLfluidWithVisualization/CommonBaseClasses/Volume_Vis_Base.mo' -> 'C:/Users/grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/MSLfluidWithVisualization/CommonBaseClasses/Volume_Vis_Base.mo' (2,548)
+2026-12-11 00:17:21: Copy Over 'sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/Compressible/BaseClasses/NozzleFlowEquation_base03.mo' -> 'C:/Users/grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/Compressible/BaseClasses/NozzleFlowEquation_base03.mo' (7,411)
+2026-12-11 00:17:21: Copy Over 'sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/Compressible/Components/NozzleFlowEquation03.mo' -> 'C:/Users/grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/Compressible/Components/NozzleFlowEquation03.mo' (2,347)
+2026-12-11 00:17:21: Copy Over 'sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/Compressible/Examples/Tutorial/package.mo' -> 'C:/Users/grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/Compressible/Examples/Tutorial/package.mo' (126)
+2026-12-11 00:17:21: Copy Over 'sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/Compressible/Examples/Tutorial/FluidNW_ex01_v001.mo' -> 'C:/Users/grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/Compressible/Examples/Tutorial/FluidNW_ex01_v001.mo' (12,239)
+2026-12-11 00:17:21: Copy Over 'sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/Compressible/Examples/Temp/FluidNW_ex01_v001.mo' -> 'C:/Users/grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/Compressible/Examples/Temp/FluidNW_ex01_v001.mo' (18,526)
+2026-12-11 00:17:21: Copy Over 'sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/Compressible/Examples/Tutorial/package.order' -> 'C:/Users/grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/Compressible/Examples/Tutorial/package.order' (435)
+2026-12-11 00:17:22: Save State File C:/Users/grabacr/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/_gsdata_/_file_state_v4._gs
+2026-12-11 00:17:22: Save State File sftp://os3-310-44666.vs.sakura.ne.jp/home/ubuntu/VPSsync/01-WorkspaceSync/modelica-shared/CustomLib/FluidSystemComponents/_gsdata_/_file_state_v4._gs
+2026-12-11 00:17:24: == Sync Complete. Time: 00:00:05, Speed: 33.97 KB/s, OK: 16, Errors: 0

@@ -7,11 +7,11 @@ model FluidNW_ex01_VisState_ex01
   //--------------------
   package fluid1 = Modelica.Media.Air.DryAirNasa;
   //--------------------
-  parameter FluidSystemComponents.Visualizers.Types.SwitchVisState switchVisContour=FluidSystemComponents.Visualizers.Types.SwitchVisState.p;
+  parameter FluidSystemComponents.Visualizers.Types.SwitchVisState switchVisContour=FluidSystemComponents.Visualizers.Types.SwitchVisState.T;
   parameter units.Pressure pContourMin = 100*1000 "";
   parameter units.Pressure pContourMax = 1000*1000 "";
-  parameter units.Temperature TcontourMin = 273.15 "";
-  parameter units.Temperature TcontourMax = 773.15 "";
+  parameter units.Temperature TcontourMin(displayUnit  = "K") = 500 "";
+  parameter units.Temperature TcontourMax(displayUnit  = "K") = 800 "";
   parameter units.Pressure p_par = 100*1000;
   parameter units.Temperature T_par = 288.15;
   parameter units.MassFlowRate m_flow_Min = 0.0001;
@@ -20,7 +20,7 @@ model FluidNW_ex01_VisState_ex01
   parameter Real arrowMax = 30;
   //--------------------
   //Modelica.Units.SI.MassFlowRate m_flow;
-  VolumeVisState_RefArrAndKey01 Vol_pVis_1_1(nPorts = 3, redeclare package Medium = fluid1, varVector = combiTimeTable1.y, stringVector = combiTimeTable1.y_column, keyString_p = "vol_1_1.medium.p", pContourMin = pContourMin, pContourMax = pContourMax, switchVisContour=switchVisContour) annotation(
+  VolumeVisState_RefArrAndKey01 Vol_pVis_1_1(nPorts = 3, redeclare package Medium = fluid1, varVector = combiTimeTable1.y, stringVector = combiTimeTable1.y_column, keyString_p = "vol_1_1.medium.p", pContourMin = pContourMin, pContourMax = pContourMax, switchVisContour=switchVisContour, keyString_T = "vol_1_1.medium.T") annotation(
     Placement(transformation(origin = {158, 81}, extent = {{-10, -10}, {10, 10}})));
   Utilities.CombiTimeTableAll00 combiTimeTable1(nColMax = 24, strFileName = "modelica://FluidSystemComponents/Visualizers/Examples/ex_FluidNW_ex01_v001_res.csv", timeEvents = Modelica.Blocks.Types.TimeEvents.NoTimeEvents) annotation(
     Placement(transformation(origin = {42, 18}, extent = {{-10, -10}, {10, 10}})));
@@ -40,19 +40,19 @@ model FluidNW_ex01_VisState_ex01
     Placement(transformation(origin = {263.667, 108}, extent = {{-8.33333, -5}, {8.33333, 5}}, rotation = -90)));
   Modelica.Blocks.Interaction.Show.RealValue dispTime(significantDigits = 3) annotation(
     Placement(transformation(origin = {41, 60}, extent = {{-9, -6}, {9, 6}})));
-  .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_1_2(redeclare package Medium = fluid1, keyString_p = "vol_1_2.medium.p", nPorts = 3, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour=switchVisContour) annotation(
+  .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_1_2(redeclare package Medium = fluid1, keyString_p = "vol_1_2.medium.p", nPorts = 3, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour=switchVisContour, keyString_T = "vol_1_2.medium.T") annotation(
     Placement(transformation(origin = {212, 81}, extent = {{-10, -10}, {10, 10}})));
-  .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_1_3(redeclare package Medium = fluid1, keyString_p = "vol_1_3.medium.p", nPorts = 3, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour=switchVisContour) annotation(
+  .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_1_3(redeclare package Medium = fluid1, keyString_p = "vol_1_3.medium.p", nPorts = 3, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour=switchVisContour, keyString_T = "vol_1_3.medium.T") annotation(
     Placement(transformation(origin = {264, 81}, extent = {{-10, -10}, {10, 10}})));
-  .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_1_0(redeclare package Medium = fluid1, keyString_p = "boundary_1_0.medium.p", nPorts = 1, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour = switchVisContour) annotation(
+  .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_1_0(redeclare package Medium = fluid1, keyString_p = "boundary_1_0.medium.p", nPorts = 1, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour = switchVisContour, keyString_T = "boundary_1_0.medium.T") annotation(
     Placement(transformation(origin = {104, 76}, extent = {{-10, -10}, {10, 10}}, rotation = 90)));
-  .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_1_4(redeclare package Medium = fluid1, keyString_p = "boundary_1_4.medium.p", nPorts = 1, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour=switchVisContour) annotation(
+  .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_1_4(redeclare package Medium = fluid1, keyString_p = "boundary_1_4.medium.p", nPorts = 1, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour=switchVisContour, keyString_T = "boundary_1_4.medium.T") annotation(
     Placement(transformation(origin = {320, 76}, extent = {{-10, -10}, {10, 10}}, rotation = -90)));
-  .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_0_1(redeclare package Medium = fluid1, keyString_p = "boundary_0_1.medium.p", nPorts = 1, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour=switchVisContour) annotation(
+  .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_0_1(redeclare package Medium = fluid1, keyString_p = "boundary_0_1.medium.p", nPorts = 1, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour=switchVisContour, keyString_T = "boundary_0_1.medium.T") annotation(
     Placement(transformation(origin = {158, 140}, extent = {{-10, -10}, {10, 10}})));
-  .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_0_2(redeclare package Medium = fluid1, keyString_p = "boundary_0_2.medium.p", nPorts = 1, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour=switchVisContour) annotation(
+  .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_0_2(redeclare package Medium = fluid1, keyString_p = "boundary_0_2.medium.p", nPorts = 1, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour=switchVisContour, keyString_T = "boundary_0_2.medium.T") annotation(
     Placement(transformation(origin = {212, 140}, extent = {{-10, -10}, {10, 10}})));
-  .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_0_3(redeclare package Medium = fluid1, keyString_p = "boundary_0_3.medium.p", nPorts = 1, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour=switchVisContour) annotation(
+  .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_0_3(redeclare package Medium = fluid1, keyString_p = "boundary_0_3.medium.p", nPorts = 1, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour=switchVisContour, keyString_T = "boundary_0_3.medium.T") annotation(
     Placement(transformation(origin = {264, 140}, extent = {{-10, -10}, {10, 10}})));
 equation
   dispTime.numberPort = time;
