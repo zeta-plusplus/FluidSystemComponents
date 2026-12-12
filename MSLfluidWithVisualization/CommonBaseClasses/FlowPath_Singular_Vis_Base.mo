@@ -51,13 +51,33 @@ model FlowPath_Singular_Vis_Base
   Real vecRGB_b[3];
   //-----
   String unitStr_m_flow;
+  String unitStr_p;
+  String unitStr_T;
+  //-----
   units.MassFlowRate m_flow_vis;
   Real thickArrowFwd;
   Real thickArrowBwd;
   Real sizeArrowFwd;
   Real sizeArrowBwd;
 equation
-
+  
+//----------
+  if (switchUnitP == Visualizers.Types.SwitchUnitVisPressure.kPa) then
+    unitStr_p="kPa";
+  else
+    unitStr_p="Pa";
+  end if;
+//----------
+ if (switchUnitT == Visualizers.Types.SwitchUnitVisTemperature.K) then
+    unitStr_T="K";
+  else
+    unitStr_T="K";
+  end if;
+//----------
+  unitStr_m_flow="kg/s";
+//----------
+  
+  
   annotation(
     Icon(coordinateSystem(extent = {{-140, -100}, {140, 100}}, preserveAspectRatio = false), 
     graphics = {

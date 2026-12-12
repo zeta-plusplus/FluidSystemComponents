@@ -57,6 +57,9 @@ model FlowPath_Vis_Base
   units.Pressure delta_p;
   //-----
   String unitStr_m_flow;
+  String unitStr_p;
+  String unitStr_T;
+  //-----
   units.MassFlowRate m_flow_vis;
   Real thickArrowFwd;
   Real thickArrowBwd;
@@ -64,6 +67,23 @@ model FlowPath_Vis_Base
   Real sizeArrowBwd;
 equation
 
+//----------
+  if (switchUnitP == Visualizers.Types.SwitchUnitVisPressure.kPa) then
+    unitStr_p="kPa";
+  else
+    unitStr_p="Pa";
+  end if;
+//----------
+ if (switchUnitT == Visualizers.Types.SwitchUnitVisTemperature.K) then
+    unitStr_T="K";
+  else
+    unitStr_T="K";
+  end if;
+//----------
+  unitStr_m_flow="kg/s";
+//----------
+  
+  
   annotation(
     Icon(coordinateSystem(extent = {{-120, -100}, {120, 100}},preserveAspectRatio = false), 
     graphics = {
@@ -81,4 +101,6 @@ equation
     
     }),
     Diagram(graphics));
+
+
 end FlowPath_Vis_Base;

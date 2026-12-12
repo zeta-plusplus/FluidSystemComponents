@@ -38,10 +38,27 @@ model Volume_Vis_Base
   //----------------------------------------
   // variables
   //----------------------------------------
+  String unitStr_p;
+  String unitStr_T;
   Real vecRGB[3];
   
 equation
-
+  
+//----------
+  if (switchUnitP == Visualizers.Types.SwitchUnitVisPressure.kPa) then
+    unitStr_p="kPa";
+  else
+    unitStr_p="Pa";
+  end if;
+//----------
+ if (switchUnitT == Visualizers.Types.SwitchUnitVisTemperature.K) then
+    unitStr_T="K";
+  else
+    unitStr_T="K";
+  end if;
+//----------
+  
+  
   annotation(
     Diagram(graphics),
     Icon(graphics = {

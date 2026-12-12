@@ -9,6 +9,10 @@ model Tank_Vis_Base
   //----------------------------------------
   // parameter
   //----------------------------------------
+  parameter Real colorMap[:, 3] = Colors.ColorMaps.jet() annotation(
+    HideResult = true,
+    Dialog(tab = "Visualization", group = "Icon"));
+  
   parameter Visualizers.Types.SwitchUnitVisPressure switchUnitP = Visualizers.Types.SwitchUnitVisPressure.kPa annotation(
     Dialog(tab = "Visualization", group = "Pressure"));
   parameter Integer sigDigits(min = 1) = 6 "" annotation(
@@ -17,9 +21,16 @@ model Tank_Vis_Base
     Dialog(tab = "Visualization", group = "Pressure"));
   parameter Real valMax = 1000 "" annotation(
     Dialog(tab = "Visualization", group = "Pressure"));
-  parameter Real colorMap[:, 3] = Colors.ColorMaps.jet() annotation(
-    HideResult = true,
-    Dialog(tab = "Visualization", group = "Pressure"));
+  //----------
+  parameter FluidSystemComponents.Visualizers.Types.SwitchUnitVisTemperature switchUnitT = FluidSystemComponents.Visualizers.Types.SwitchUnitVisTemperature.K annotation(
+    Dialog(tab = "Visualization", group = "Temperature"));
+  parameter Integer sigDigits_T(min = 1) = 5 "" annotation(
+    Dialog(tab = "Visualization", group = "Temperature"));
+  parameter Modelica.Units.SI.Temperature TcontourMin = 273.15 "" annotation(
+    Dialog(tab = "Visualization", group = "Temperature"));
+  parameter Modelica.Units.SI.Temperature TcontourMax = 373.15 "" annotation(
+    Dialog(tab = "Visualization", group = "Temperature"));
+  
   //----------------------------------------
   // constants
   //----------------------------------------
@@ -27,6 +38,8 @@ model Tank_Vis_Base
   //----------------------------------------
   // variables
   //----------------------------------------
+  String unitStr_p;
+  String unitStr_T;
   Real vecRGB_top[3];
   Real vecRGB_bottom[3];
   Real vecRGB_mid[nMid, 3];
@@ -37,6 +50,20 @@ model Tank_Vis_Base
   units.Pressure pMinContour;
   units.Pressure pMaxContour;
 equation
+  
+  //----------
+  if (switchUnitP == Visualizers.Types.SwitchUnitVisPressure.kPa) then
+    unitStr_p="kPa";
+  else
+    unitStr_p="Pa";
+  end if;
+//----------
+ if (switchUnitT == Visualizers.Types.SwitchUnitVisTemperature.K) then
+    unitStr_T="K";
+  else
+    unitStr_T="K";
+  end if;
+//----------
 
   annotation(
     Diagram(graphics),

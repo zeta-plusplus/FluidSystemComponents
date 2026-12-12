@@ -9,6 +9,13 @@ model Volume_Vis_Base
   //----------------------------------------
   // parameter
   //----------------------------------------
+  replaceable parameter FluidSystemComponents.Visualizers.Types.SwitchVisState switchVisContour annotation(
+    HideResult = true,
+    Dialog(tab = "Visualization", group = "Icon", choicesAllMatching=false));
+  parameter Real colorMap[:, 3] = Colors.ColorMaps.jet() annotation(
+    HideResult = true,
+    Dialog(tab = "Visualization", group = "Icon"));
+  //----------
   parameter FluidSystemComponents.Visualizers.Types.SwitchUnitVisPressure switchUnitP = FluidSystemComponents.Visualizers.Types.SwitchUnitVisPressure.kPa annotation(
     Dialog(tab = "Visualization", group = "Pressure"));
   parameter Integer sigDigits_p(min = 1) = 4 "" annotation(
@@ -27,24 +34,38 @@ model Volume_Vis_Base
   parameter Modelica.Units.SI.Temperature TcontourMax = 373.15 "" annotation(
     Dialog(tab = "Visualization", group = "Temperature"));
   
-  //----------
-  parameter Real colorMap[:, 3] = Colors.ColorMaps.jet() annotation(
-    HideResult = true,
-    Dialog(tab = "Visualization", group = "Icon"));
+  
   //----------------------------------------
   // variables
   //----------------------------------------
+  String unitStr_p;
+  String unitStr_T;
   Real vecRGB[3];
   
 equation
-
+  
+//----------
+  if (switchUnitP == Visualizers.Types.SwitchUnitVisPressure.kPa) then
+    unitStr_p="kPa";
+  else
+    unitStr_p="Pa";
+  end if;
+//----------
+ if (switchUnitT == Visualizers.Types.SwitchUnitVisTemperature.K) then
+    unitStr_T="K";
+  else
+    unitStr_T="K";
+  end if;
+//----------
+  
+  
   annotation(
     Diagram(graphics),
     Icon(graphics = {
     
     Rectangle(origin = {0, -14}, fillColor = DynamicSelect({245, 245, 245}, {vecRGB[1], vecRGB[2], vecRGB[3]}), pattern = LinePattern.Dot, fillPattern = FillPattern.Solid, extent = {{-200, 215}, {200, -186}}) 
     
-    }, coordinateSystem(extent = {{-200, -200}, {200, 200}})));
+    }, coordinateSystem(extent = {{-200, -200}, {200, 200}},preserveAspectRatio = false)));
 
 
 

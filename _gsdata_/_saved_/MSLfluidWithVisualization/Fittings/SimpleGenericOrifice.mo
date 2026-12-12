@@ -10,6 +10,14 @@ model SimpleGenericOrifice
   import Colors = Modelica.Mechanics.MultiBody.Visualizers.Colors;
   
   
+  //----------------------------------------
+  // variables
+  //----------------------------------------
+
+  units.Pressure pVis_a;
+  units.Pressure pVis_b;
+  
+  
 equation
   
   //----------

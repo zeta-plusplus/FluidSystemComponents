@@ -61,5 +61,5 @@ equation
     
     Text(origin = {150, -27}, extent = {{-50, 9}, {50, -9}}, textString = DynamicSelect("0.0", String(pVis_mid[1], sigDigits, 0, true)))
     
-    }, coordinateSystem(extent = {{-200, -120}, {200, 120}})));
+    }, coordinateSystem(extent = {{-200, -120}, {200, 120}},preserveAspectRatio = false)));
 end Tank_Vis_Base;

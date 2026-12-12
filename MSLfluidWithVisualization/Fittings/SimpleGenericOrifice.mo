@@ -34,7 +34,6 @@ equation
   
   //---------------------------------------------
   m_flow_vis=m_flow;
-  unitStr_m_flow="kg/s";
   //---------------
   if(0<=m_flow_vis)then
     thickArrowFwd= max(thickArrowMin, min(thickArrowMax, thickArrowMin + m_flow_vis* (thickArrowMax-thickArrowMin)/(m_flow_Max-m_flow_Min) ));

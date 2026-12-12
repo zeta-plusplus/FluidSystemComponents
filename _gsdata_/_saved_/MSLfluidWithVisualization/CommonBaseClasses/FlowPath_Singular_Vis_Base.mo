@@ -9,17 +9,27 @@ model FlowPath_Singular_Vis_Base
   //----------------------------------------
   // parameter
   //----------------------------------------
-  parameter Visualizers.Types.SwitchUnitVisPressure switchUnitP = Visualizers.Types.SwitchUnitVisPressure.kPa annotation(
-    Dialog(tab = "Visualization", group = "Pressure"));
-  parameter Integer sigDigits_p(min = 1) = 6 "" annotation(
-    Dialog(tab = "Visualization", group = "Pressure"));
-  parameter Modelica.Units.SI.Pressure pContourMin = 100 "" annotation(
-    Dialog(tab = "Visualization", group = "Pressure"));
-  parameter Modelica.Units.SI.Pressure pContourMax = 1000 "" annotation(
-    Dialog(tab = "Visualization", group = "Pressure"));
   parameter Real colorMap[:, 3] = Colors.ColorMaps.jet() annotation(
     HideResult = true,
+    Dialog(tab = "Visualization", group = "Icon"));
+  //-----
+  parameter FluidSystemComponents.Visualizers.Types.SwitchUnitVisPressure switchUnitP = FluidSystemComponents.Visualizers.Types.SwitchUnitVisPressure.kPa annotation(
     Dialog(tab = "Visualization", group = "Pressure"));
+  parameter Integer sigDigits_p(min = 1) = 4 "" annotation(
+    Dialog(tab = "Visualization", group = "Pressure"));
+  parameter Modelica.Units.SI.Pressure pContourMin = 100000 "" annotation(
+    Dialog(tab = "Visualization", group = "Pressure"));
+  parameter Modelica.Units.SI.Pressure pContourMax = 500000 "" annotation(
+    Dialog(tab = "Visualization", group = "Pressure"));
+  //-----
+  parameter FluidSystemComponents.Visualizers.Types.SwitchUnitVisTemperature switchUnitT = FluidSystemComponents.Visualizers.Types.SwitchUnitVisTemperature.K annotation(
+    Dialog(tab = "Visualization", group = "Temperature"));
+  parameter Integer sigDigits_T(min = 1) = 6 "" annotation(
+    Dialog(tab = "Visualization", group = "Temperature"));
+  parameter Modelica.Units.SI.Temperature TcontourMin = 273.15 "" annotation(
+    Dialog(tab = "Visualization", group = "Temperature"));
+  parameter Modelica.Units.SI.Temperature TcontourMax = 373.15 "" annotation(
+    Dialog(tab = "Visualization", group = "Temperature"));
   //-----
   parameter Integer significantDigits_m_flow(min = 1) = 4 "Number of significant digits to be shown" annotation(
     Dialog(tab = "Visualization", group = "mass flow"));
@@ -39,8 +49,6 @@ model FlowPath_Singular_Vis_Base
   //----------------------------------------
   Real vecRGB_a[3];
   Real vecRGB_b[3];
-  units.Pressure pVis_a;
-  units.Pressure pVis_b;
   //-----
   String unitStr_m_flow;
   units.MassFlowRate m_flow_vis;
@@ -51,12 +59,12 @@ model FlowPath_Singular_Vis_Base
 equation
 
   annotation(
-    Icon(coordinateSystem(extent = {{-120, -100}, {120, 100}}), 
+    Icon(coordinateSystem(extent = {{-140, -100}, {140, 100}}, preserveAspectRatio = false), 
     graphics = {
     
     
-    Rectangle(origin = {-60, -7}, fillColor = DynamicSelect({245, 245, 245}, {vecRGB_a[1], vecRGB_a[2], vecRGB_a[3]}), pattern = LinePattern.Dot, fillPattern = FillPattern.Solid, extent = {{-60, 107}, {60, -94}}), 
-    Rectangle(origin = {60, -8}, fillColor = DynamicSelect({245, 245, 245}, {vecRGB_b[1], vecRGB_b[2], vecRGB_b[3]}), pattern = LinePattern.Dot, fillPattern = FillPattern.Solid, extent = {{-60, 108}, {60, -93}}), 
+    Rectangle(origin = {-70, -7}, fillColor = DynamicSelect({245, 245, 245}, {vecRGB_a[1], vecRGB_a[2], vecRGB_a[3]}), pattern = LinePattern.Dot, fillPattern = FillPattern.Solid, extent = {{-70, 107}, {70, -94}}), 
+    Rectangle(origin = {70, -8}, fillColor = DynamicSelect({245, 245, 245}, {vecRGB_b[1], vecRGB_b[2], vecRGB_b[3]}), pattern = LinePattern.Dot, fillPattern = FillPattern.Solid, extent = {{-70, 108}, {70, -93}}), 
     
     
     
