@@ -60,7 +60,7 @@ equation
 //-------------------------
 
   annotation(
-    defaultComponentName = "ShowStateFromArr",
+    defaultComponentName = "VisState",
     Diagram(graphics),
     Icon(graphics = {
       Rectangle(fillColor = {246, 245, 244}, pattern = LinePattern.None,  fillPattern = FillPattern.Solid, borderPattern = BorderPattern.Raised, extent = {{-100, 60}, {100, -60}}), 

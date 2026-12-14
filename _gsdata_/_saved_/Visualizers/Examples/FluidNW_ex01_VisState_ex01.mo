@@ -54,8 +54,10 @@ model FluidNW_ex01_VisState_ex01
     Placement(transformation(origin = {212, 140}, extent = {{-10, -10}, {10, 10}})));
   .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_0_3(redeclare package Medium = fluid1, keyString_p = "boundary_0_3.medium.p", nPorts = 1, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour=switchVisContour, keyString_T = "boundary_0_3.medium.T") annotation(
     Placement(transformation(origin = {264, 140}, extent = {{-10, -10}, {10, 10}})));
-  ShowStateRefArrAndKey ShowState1(stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, tytleString = "vol_1_1", keyString_p = "vol_1_1.medium.p", keyString_T = "vol_1_1.medium.T")  annotation(
-    Placement(transformation(origin = {157, 57.8}, extent = {{-7, -4.2}, {7, 4.2}})));
+  ShowStateRefArrAndKey Vol_Vis_No2_1_1(stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, tytleString = "vol_1_1", keyString_p = "vol_1_1.medium.p", keyString_T = "vol_1_1.medium.T")  annotation(
+    Placement(transformation(origin = {160, 56.4}, extent = {{-6, -3.6}, {6, 3.6}})));
+  ShowFlowRefArrAndKey visMflow_No2_1_1_to_1_2(stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, tytleString = "rst_1_1_to_1_2", keyString_m_flow = "rst_1_1_to_1_2.m_flow")  annotation(
+    Placement(transformation(origin = {185, 59.6667}, extent = {{-7, -2.33333}, {7, 2.33333}})));
 equation
   dispTime.numberPort = time;
   connect(visMflow_1_0_to_1_1.port_b, Vol_pVis_1_1.ports[1]) annotation(

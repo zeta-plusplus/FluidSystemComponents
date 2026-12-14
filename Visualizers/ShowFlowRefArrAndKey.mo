@@ -53,7 +53,7 @@ equation
       Text(origin = {54, 0}, extent = {{-66, 25}, {66, -25}}, textString=DynamicSelect("0.0", String(m_flow_vis, significantDigits=sigDigits_m_flow)), horizontalAlignment = TextAlignment.Left)
       
       
-      }, coordinateSystem(extent = {{-120, -40}, {120, 40}})));
+      }, coordinateSystem(preserveAspectRatio = false, extent = {{-120, -40}, {120, 40}})));
   
   
 end ShowFlowRefArrAndKey;

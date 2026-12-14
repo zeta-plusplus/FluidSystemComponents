@@ -95,7 +95,7 @@ equation
   end for;
   
   annotation(
-    defaultComponentName = "Vol_stateVis",
+    defaultComponentName = "VisVolState",
     Icon(coordinateSystem(preserveAspectRatio = false), 
     graphics = {
     
