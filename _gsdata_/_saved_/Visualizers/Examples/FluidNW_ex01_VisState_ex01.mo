@@ -54,6 +54,8 @@ model FluidNW_ex01_VisState_ex01
     Placement(transformation(origin = {212, 140}, extent = {{-10, -10}, {10, 10}})));
   .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_0_3(redeclare package Medium = fluid1, keyString_p = "boundary_0_3.medium.p", nPorts = 1, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour=switchVisContour, keyString_T = "boundary_0_3.medium.T") annotation(
     Placement(transformation(origin = {264, 140}, extent = {{-10, -10}, {10, 10}})));
+  ShowStateRefArrAndKey ShowState1(stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, tytleString = "vol_1_1", keyString_p = "vol_1_1.medium.p", keyString_T = "vol_1_1.medium.T")  annotation(
+    Placement(transformation(origin = {157, 57.8}, extent = {{-7, -4.2}, {7, 4.2}})));
 equation
   dispTime.numberPort = time;
   connect(visMflow_1_0_to_1_1.port_b, Vol_pVis_1_1.ports[1]) annotation(

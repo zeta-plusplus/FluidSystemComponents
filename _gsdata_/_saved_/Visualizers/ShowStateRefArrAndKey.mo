@@ -63,7 +63,8 @@ equation
     defaultComponentName = "ShowStateFromArr",
     Diagram(graphics),
     Icon(graphics = {
-      Rectangle(fillColor = {235, 235, 235}, fillPattern = FillPattern.Solid, borderPattern = BorderPattern.Raised, extent = {{-100, 60}, {100, -60}}), 
+      Rectangle(fillColor = {246, 245, 244}, pattern = LinePattern.None,  fillPattern = FillPattern.Solid, borderPattern = BorderPattern.Raised, extent = {{-100, 60}, {100, -60}}), 
+      Text(origin = {0, 80}, extent = {{-100, 10}, {100, -10}}, textString = "%{tytleString}"),
       Text(origin = {0, -80}, extent = {{-100, 10}, {100, -10}}, textString = "%{keyString_p}"), 
       Text(origin = {0, -110}, extent = {{-100, 10}, {100, -10}},  textString = "keyString_T"),
       

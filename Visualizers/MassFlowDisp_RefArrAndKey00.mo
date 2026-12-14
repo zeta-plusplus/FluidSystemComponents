@@ -63,7 +63,7 @@ equation
   port_b.h_outflow = inStream(port_a.h_outflow);
 //************************************************************
   annotation(
-    defaultComponentName = "VisMflow",
+    defaultComponentName = "VisFlow",
     Icon(coordinateSystem(extent = {{-100, -60}, {100, 60}}), 
     graphics = {
       Text(origin = {0, 50}, extent = {{-100, 10}, {100, -10}}, textString = "%{keyString}"), 

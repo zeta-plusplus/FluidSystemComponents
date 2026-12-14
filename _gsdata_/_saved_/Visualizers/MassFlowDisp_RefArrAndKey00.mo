@@ -69,7 +69,7 @@ equation
       Text(origin = {0, 50}, extent = {{-100, 10}, {100, -10}}, textString = "%{keyString}"), 
       Line(origin = {-0.2, -1.33}, points = {{-100, 0}, {90, 0}}, thickness = DynamicSelect(3, thickArrowFwd), arrow = {Arrow.None, Arrow.Open}, arrowSize = DynamicSelect(14, sizeArrowFwd)), 
       Line(origin = {-180.17, -0.73}, points = {{270, 0}, {90, 0}}, pattern = LinePattern.Dash, thickness = DynamicSelect(0.25, thickArrowBwd), arrow = {Arrow.None, Arrow.Open}, arrowSize = DynamicSelect(0, sizeArrowBwd)), 
-      Text(origin = {-50, -80}, extent = {{-50, 20}, {50, -20}}, textString = "m_flow=", horizontalAlignment = TextAlignment.Left), 
-      Text(origin = {53, -82}, extent = {{-47, 18}, {47, -18}}, textString=DynamicSelect("0.0", String(m_flow_vis, significantDigits=sigDigits_m_flow)),  horizontalAlignment = TextAlignment.Left)
+      Text(origin = {-50, -75}, extent = {{-50, 15}, {50, -15}}, textString = "m_flow=", horizontalAlignment = TextAlignment.Left), 
+      Text(origin = {63, -75}, extent = {{-57, 15}, {57, -15}}, textString=DynamicSelect("0.0", String(m_flow_vis, significantDigits=sigDigits_m_flow)),  horizontalAlignment = TextAlignment.Left)
       }, coordinateSystem(extent = {{-100, -60}, {100, 60}})));
 end MassFlowDisp_RefArrAndKey00;
