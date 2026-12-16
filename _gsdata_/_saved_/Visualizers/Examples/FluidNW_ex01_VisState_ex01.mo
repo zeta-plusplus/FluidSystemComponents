@@ -20,13 +20,13 @@ model FluidNW_ex01_VisState_ex01
   parameter Real arrowMax = 30;
   //--------------------
   //Modelica.Units.SI.MassFlowRate m_flow;
-  VolumeVisState_RefArrAndKey01 Vol_pVis_1_1(nPorts = 3, redeclare package Medium = fluid1, varVector = combiTimeTable1.y, stringVector = combiTimeTable1.y_column, keyString_p = "vol_1_1.medium.p", pContourMin = pContourMin, pContourMax = pContourMax, switchVisContour=switchVisContour, keyString_T = "vol_1_1.medium.T") annotation(
+  VolumeVisState_RefArrAndKey01 Vol_pVis_1_1(nPorts = 3, redeclare package Medium = fluid1, varVector = combiTimeTable1.y, stringVector = combiTimeTable1.y_column, keyString_p = "vol_1_1.medium.p", pContourMin = pContourMin, pContourMax = pContourMax, switchVisContour=switchVisContour, keyString_T = "vol_1_1.medium.T", use_y_p = true, use_y_T = true) annotation(
     Placement(transformation(origin = {158, 81}, extent = {{-10, -10}, {10, 10}})));
   Utilities.CombiTimeTableAll00 combiTimeTable1(nColMax = 24, strFileName = "modelica://FluidSystemComponents/Visualizers/Examples/ex_FluidNW_ex01_v001_res.csv", timeEvents = Modelica.Blocks.Types.TimeEvents.NoTimeEvents) annotation(
     Placement(transformation(origin = {42, 18}, extent = {{-10, -10}, {10, 10}})));
   MassFlowDisp_RefArrAndKey00 visMflow_1_0_to_1_1(keyString = "rst_1_0_to_1_1.m_flow", redeclare package Medium = fluid1, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, m_flow_Min = m_flow_Min, m_flow_Max = m_flow_Max, thickArrowMin = arrowMin, thickArrowMax = arrowMax) annotation(
     Placement(transformation(origin = {131.667, 76}, extent = {{-8.33333, -5}, {8.33333, 5}})));
-  MassFlowDisp_RefArrAndKey00 visMflow_1_1_to_1_2(redeclare package Medium = fluid1, keyString = "rst_1_1_to_1_2.m_flow", stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, m_flow_Min = m_flow_Min, m_flow_Max = m_flow_Max, thickArrowMin = arrowMin, thickArrowMax = arrowMax) annotation(
+  MassFlowDisp_RefArrAndKey00 visMflow_1_1_to_1_2(redeclare package Medium = fluid1, keyString = "rst_1_1_to_1_2.m_flow", stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, m_flow_Min = m_flow_Min, m_flow_Max = m_flow_Max, thickArrowMin = arrowMin, thickArrowMax = arrowMax, use_y_m_flow = true) annotation(
     Placement(transformation(origin = {185, 75.6}, extent = {{-9, -5.4}, {9, 5.4}})));
   MassFlowDisp_RefArrAndKey00 VisMflow_1_2_to_1_3(redeclare package Medium = fluid1, keyString = "rst_1_2_to_1_3.m_flow", stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, m_flow_Min = m_flow_Min, m_flow_Max = m_flow_Max, thickArrowMin = arrowMin, thickArrowMax = arrowMax) annotation(
     Placement(transformation(origin = {237, 75.6}, extent = {{-9, -5.4}, {9, 5.4}})));
@@ -55,9 +55,9 @@ model FluidNW_ex01_VisState_ex01
   .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_0_3(redeclare package Medium = fluid1, keyString_p = "boundary_0_3.medium.p", nPorts = 1, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour=switchVisContour, keyString_T = "boundary_0_3.medium.T") annotation(
     Placement(transformation(origin = {264, 140}, extent = {{-10, -10}, {10, 10}})));
   ShowStateRefArrAndKey Vol_Vis_No2_1_1(stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, tytleString = "vol_1_1", keyString_p = "vol_1_1.medium.p", keyString_T = "vol_1_1.medium.T")  annotation(
-    Placement(transformation(origin = {160, 56.4}, extent = {{-6, -3.6}, {6, 3.6}})));
+    Placement(transformation(origin = {162, 56.4}, extent = {{-8, -3.6}, {8, 3.6}})));
   ShowFlowRefArrAndKey visMflow_No2_1_1_to_1_2(stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, tytleString = "rst_1_1_to_1_2", keyString_m_flow = "rst_1_1_to_1_2.m_flow")  annotation(
-    Placement(transformation(origin = {185, 59.6667}, extent = {{-7, -2.33333}, {7, 2.33333}})));
+    Placement(transformation(origin = {189, 57.6667}, extent = {{-9, -2.33333}, {9, 2.33333}})));
 equation
   dispTime.numberPort = time;
   connect(visMflow_1_0_to_1_1.port_b, Vol_pVis_1_1.ports[1]) annotation(
