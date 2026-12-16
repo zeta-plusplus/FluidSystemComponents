@@ -61,7 +61,12 @@ equation
     sizeArrowFwd= 0.0;
   end if;  
   
+  //---------------------------------------------
+  if(use_y_m_flow)then
+    y_m_flow= m_flow;
+  end if;
   
+  //----------------------------------------------------------------------
   annotation(
     defaultComponentName = "Restriction",
     Icon(graphics = {Text(origin = {0, -92}, extent = {{-200, 8}, {200, -8}}, textString = "%AmechTot_par")}));

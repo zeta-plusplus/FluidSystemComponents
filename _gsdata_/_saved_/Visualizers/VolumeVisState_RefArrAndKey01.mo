@@ -80,12 +80,22 @@ equation
   mb_flow = sum(ports.m_flow);
   Hb_flow = sum(ports_H_flow) + sum(ports_E_flow);
   
-  
+  //-----
   if (use_HeatTransfer) then
     Qb_flow = heatPort.Q_flow;
   else
     Qb_flow = 0.0;
   end if;
+  //-----
+  if(use_y_p)then
+    y_p= medium.p;
+  end if;
+  //-----
+  if(use_y_T)then
+    y_T= medium.T;
+  end if;
+  
+  //----------
   for i in 1:nPorts loop
     ports_H_flow[i] = ports[i].m_flow*actualStream(ports[i].h_outflow) "Enthalpy flow";
     ports_E_flow[i] = 0.0 "Flow of kinetic and potential energy";
@@ -93,6 +103,8 @@ equation
     ports[i].h_outflow = medium.h;
     ports[i].Xi_outflow = medium.Xi;
   end for;
+  //-----
+  
   
   annotation(
     defaultComponentName = "VisVolState",

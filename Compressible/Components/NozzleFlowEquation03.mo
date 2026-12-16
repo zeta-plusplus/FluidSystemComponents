@@ -12,6 +12,10 @@ model NozzleFlowEquation03
   /*-----------------------------------
       parameters
       -----------------------------------*/
+  parameter Boolean use_u_AmechTot=false annotation(
+    Evaluate=true, HideResult=true, choices(checkBox=true));
+  
+  //-----
   parameter units.Area AmechTot_par = Modelica.Constants.pi / 4 * 0.05^2.0 "";
   parameter Real Cd_par = 0.8 "";
   
@@ -23,11 +27,24 @@ model NozzleFlowEquation03
   units.Pressure pVis_a;
   units.Pressure pVis_b;
   
+  //----------------------------------------
+  // interfaces
+  //----------------------------------------
+  Modelica.Blocks.Interfaces.RealInput u_AmechTot if use_u_AmechTot annotation(
+    Placement(transformation(origin = {-60, 120}, extent = {{-20, -20}, {20, 20}}, rotation = -90), iconTransformation(origin = {-30, 110}, extent = {{-10, -10}, {10, 10}}, rotation = -90)));
+  
   /* ******************************************************************************** */
 equation
-  AmechTot = AmechTot_par;
+  if(use_u_AmechTot==true)then
+    AmechTot = u_AmechTot;
+  else
+    AmechTot = AmechTot_par;
+  end if;
+  
+  //-----
   Cd = Cd_par;
   
+  //-----
   if(Modelica.Constants.small<=AmechTot_par*Cd_par)then
     flagClosed=false;
   else
@@ -69,7 +86,13 @@ equation
   //----------------------------------------------------------------------
   annotation(
     defaultComponentName = "Restriction",
-    Icon(graphics = {Text(origin = {0, -92}, extent = {{-200, 8}, {200, -8}}, textString = "%AmechTot_par")}));
+    Icon(
+      graphics = {
+        Text(origin = {0, -92}, extent = {{-200, 8}, {200, -8}}, textString = "%AmechTot_par"),
+        
+        Line(visible = use_u_AmechTot, origin = {-2, 0},   points = {{-28, 100}, {-28, 58}, {32,  -56}}, color = {0, 0, 127}, thickness = 1, arrow = {Arrow.None, Arrow.Half}, arrowSize = 6)
+      
+      }));
     
     
 end NozzleFlowEquation03;

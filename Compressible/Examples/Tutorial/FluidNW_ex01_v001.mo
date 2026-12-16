@@ -26,7 +26,7 @@ model FluidNW_ex01_v001
     Placement(transformation(origin = {174, 214}, extent = {{-10, -10}, {10, 10}})));
   Modelica.Blocks.Continuous.FirstOrder firstOrder_p0(T = 0.5, initType = Modelica.Blocks.Types.Init.SteadyState) annotation(
     Placement(transformation(origin = {154, 244}, extent = {{-10, -10}, {10, 10}}, rotation = -90)));
-  .FluidSystemComponents.Compressible.Components.NozzleFlowEquation03 rst_0_1_to_1_1(redeclare package Medium = fluid1, AmechTot_par = Modelica.Constants.pi/4*0.01^2, pContourMin = pContourMin, pContourMax = pContourMax, TcontourMin = TcontourMin, m_flow_Min = m_flow_Min, m_flow_Max = m_flow_Max, thickArrowMin = thickArrowMin, thickArrowMax = thickArrowMax) annotation(
+  .FluidSystemComponents.Compressible.Components.NozzleFlowEquation03 rst_0_1_to_1_1(redeclare package Medium = fluid1, AmechTot_par = Modelica.Constants.pi/4*0.01^2, pContourMin = pContourMin, pContourMax = pContourMax, TcontourMin = TcontourMin, m_flow_Min = m_flow_Min, m_flow_Max = m_flow_Max, thickArrowMin = thickArrowMin, thickArrowMax = thickArrowMax, use_u_AmechTot = true) annotation(
     Placement(transformation(origin = {183.974, 168.413}, extent = {{-20.587, -10.9737}, {20.587, 10.9737}}, rotation = -90)));
   Modelica.Fluid.Vessels.ClosedVolume vol_1_2(redeclare package Medium = fluid1, V = volStd, nPorts = 3, use_portsData = false) annotation(
     Placement(transformation(origin = {304, 120}, extent = {{-10, -10}, {10, 10}})));
@@ -60,7 +60,7 @@ model FluidNW_ex01_v001
     Placement(transformation(origin = {74, 184}, extent = {{-10, -10}, {10, 10}}, rotation = -90)));
   Modelica.Fluid.Sources.Boundary_pT boundary_1_0(redeclare package Medium = fluid1, T(displayUnit = "K") = 300, nPorts = 1, p = 100*1000, use_p_in = true) annotation(
     Placement(transformation(origin = {94, 124}, extent = {{-10, -10}, {10, 10}})));
-  .FluidSystemComponents.Compressible.Components.NozzleFlowEquation03 rst_1_0_to_1_1(redeclare package Medium = fluid1, AmechTot_par = Modelica.Constants.pi/4*0.002^2, pContourMin = pContourMin, pContourMax = pContourMax, TcontourMin = TcontourMin, m_flow_Min = m_flow_Min, m_flow_Max = m_flow_Max, thickArrowMin = thickArrowMin, thickArrowMax = thickArrowMax, use_y_m_flow = true) annotation(
+  .FluidSystemComponents.Compressible.Components.NozzleFlowEquation03 rst_1_0_to_1_1(redeclare package Medium = fluid1, AmechTot_par = Modelica.Constants.pi/4*0.002^2, pContourMin = pContourMin, pContourMax = pContourMax, TcontourMin = TcontourMin, m_flow_Min = m_flow_Min, m_flow_Max = m_flow_Max, thickArrowMin = thickArrowMin, thickArrowMax = thickArrowMax, use_y_m_flow = true, use_u_AmechTot = false) annotation(
     Placement(transformation(origin = {140, 124}, extent = {{-20, -11}, {20, 11}})));
   Modelica.Fluid.Sources.Boundary_pT boundary_1_4(redeclare package Medium = fluid1, T(displayUnit = "K") = 500, nPorts = 1, p = 100*1000, use_p_in = true) annotation(
     Placement(transformation(origin = {524, 124}, extent = {{10, -10}, {-10, 10}})));
@@ -70,6 +70,8 @@ model FluidNW_ex01_v001
     Placement(transformation(origin = {544, 194}, extent = {{-10, -10}, {10, 10}}, rotation = -90)));
   .FluidSystemComponents.Compressible.Components.NozzleFlowEquation03 rst_1_3_to_1_4(redeclare package Medium = fluid1, AmechTot_par = Modelica.Constants.pi/4*0.002^2, pContourMin = pContourMin, pContourMax = pContourMax, TcontourMin = TcontourMin, m_flow_Min = m_flow_Min, m_flow_Max = m_flow_Max, thickArrowMin = thickArrowMin, thickArrowMax = thickArrowMax) annotation(
     Placement(transformation(origin = {460, 124}, extent = {{-20, -11}, {20, 11}})));
+  Modelica.Blocks.Sources.Ramp ramp_rst_0_1_to_1_1(height = 0.9*Modelica.Constants.pi/4*0.01^2, duration = 10, offset = 0.1*Modelica.Constants.pi/4*0.01^2, startTime = 80)  annotation(
+    Placement(transformation(origin = {212, 173}, extent = {{5, -5}, {-5, 5}})));
 equation
   connect(ramp_p0.y, firstOrder_p0.u) annotation(
     Line(points = {{154, 263}, {154, 255}}, color = {0, 0, 127}));
@@ -94,7 +96,7 @@ equation
   connect(firstOrder_p2.y, boundary_0_3.p_in) annotation(
     Line(points = {{384, 233}, {384, 221}, {392, 221}}, color = {0, 0, 127}));
   connect(rst_1_0_to_1_1.port_a, boundary_1_0.ports[1]) annotation(
-    Line(points = {{126,  124}, {103.857, 124}}, color = {0, 127, 255}));
+    Line(points = {{126, 124}, {103.857, 124}}, color = {0, 127, 255}));
   connect(firstOrder_p1000.y, boundary_1_0.p_in) annotation(
     Line(points = {{74, 143}, {74, 131}, {82, 131}}, color = {0, 0, 127}));
   connect(ramp_p1000.y, firstOrder_p1000.u) annotation(
@@ -108,7 +110,7 @@ equation
   connect(rst_1_1_to_1_2.port_b, vol_1_2.ports[2]) annotation(
     Line(points = {{254, 124}, {304, 124}, {304, 110}}, color = {0, 127, 255}));
   connect(rst_0_1_to_1_1.port_b, vol_1_1.ports[3]) annotation(
-    Line(points = {{184, 154}, {184,  110}}, color = {0, 127, 255}));
+    Line(points = {{184, 154}, {184, 110}}, color = {0, 127, 255}));
   connect(rst_0_2_to_1_2.port_b, vol_1_2.ports[3]) annotation(
     Line(points = {{304, 156}, {304, 110}}, color = {0, 127, 255}));
   connect(boundary_1_4.ports[1], rst_1_3_to_1_4.port_b) annotation(
@@ -119,6 +121,8 @@ equation
     Line(points = {{446, 124}, {414, 124}, {414, 110}}, color = {0, 127, 255}));
   connect(rst_0_3_to_1_3.port_b, vol_1_3.ports[3]) annotation(
     Line(points = {{414, 156}, {414, 110}}, color = {0, 127, 255}));
+  connect(ramp_rst_0_1_to_1_1.y, rst_0_1_to_1_1.u_AmechTot) annotation(
+    Line(points = {{206.5, 173}, {196, 173}}, color = {0, 0, 127}));
   annotation(
     Diagram(coordinateSystem(extent = {{0, 0}, {600, 300}})),
     experiment(StartTime = 0, StopTime = 100, Tolerance = 1e-06, Interval = 0.01),

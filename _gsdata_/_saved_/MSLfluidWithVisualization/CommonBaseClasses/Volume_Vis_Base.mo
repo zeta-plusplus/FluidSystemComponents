@@ -12,6 +12,12 @@ model Volume_Vis_Base
   replaceable parameter FluidSystemComponents.Visualizers.Types.SwitchVisState switchVisContour annotation(
     HideResult = true,
     Dialog(tab = "Visualization", group = "Icon", choicesAllMatching=false));
+  //-----
+  parameter Boolean use_y_p=false annotation(
+    Evaluate=true, HideResult=true, choices(checkBox=true));
+  parameter Boolean use_y_T=false annotation(
+    Evaluate=true, HideResult=true, choices(checkBox=true));
+  //-----
   parameter Real colorMap[:, 3] = Colors.ColorMaps.jet() annotation(
     HideResult = true,
     Dialog(tab = "Visualization", group = "Icon"));
@@ -41,6 +47,14 @@ model Volume_Vis_Base
   String unitStr_p;
   String unitStr_T;
   Real vecRGB[3];
+  
+  //----------------------------------------
+  // interface
+  //----------------------------------------
+  Modelica.Blocks.Interfaces.RealOutput y_p if use_y_p  annotation(
+    Placement(transformation(origin = {110, -61}, extent = {{-10, -10}, {10, 10}}), iconTransformation(origin = {210, -140}, extent = {{-10, -10}, {10, 10}})));
+  Modelica.Blocks.Interfaces.RealOutput y_T if use_y_T annotation(
+    Placement(transformation(origin = {110, -80}, extent = {{-10, -10}, {10, 10}}), iconTransformation(origin = {210, -180}, extent = {{-10, -10}, {10, 10}})));
   
 equation
   

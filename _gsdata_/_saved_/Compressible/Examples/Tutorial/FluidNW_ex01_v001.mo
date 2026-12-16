@@ -60,7 +60,7 @@ model FluidNW_ex01_v001
     Placement(transformation(origin = {74, 184}, extent = {{-10, -10}, {10, 10}}, rotation = -90)));
   Modelica.Fluid.Sources.Boundary_pT boundary_1_0(redeclare package Medium = fluid1, T(displayUnit = "K") = 300, nPorts = 1, p = 100*1000, use_p_in = true) annotation(
     Placement(transformation(origin = {94, 124}, extent = {{-10, -10}, {10, 10}})));
-  .FluidSystemComponents.Compressible.Components.NozzleFlowEquation03 rst_1_0_to_1_1(redeclare package Medium = fluid1, AmechTot_par = Modelica.Constants.pi/4*0.002^2, pContourMin = pContourMin, pContourMax = pContourMax, TcontourMin = TcontourMin, m_flow_Min = m_flow_Min, m_flow_Max = m_flow_Max, thickArrowMin = thickArrowMin, thickArrowMax = thickArrowMax) annotation(
+  .FluidSystemComponents.Compressible.Components.NozzleFlowEquation03 rst_1_0_to_1_1(redeclare package Medium = fluid1, AmechTot_par = Modelica.Constants.pi/4*0.002^2, pContourMin = pContourMin, pContourMax = pContourMax, TcontourMin = TcontourMin, m_flow_Min = m_flow_Min, m_flow_Max = m_flow_Max, thickArrowMin = thickArrowMin, thickArrowMax = thickArrowMax, use_y_m_flow = true) annotation(
     Placement(transformation(origin = {140, 124}, extent = {{-20, -11}, {20, 11}})));
   Modelica.Fluid.Sources.Boundary_pT boundary_1_4(redeclare package Medium = fluid1, T(displayUnit = "K") = 500, nPorts = 1, p = 100*1000, use_p_in = true) annotation(
     Placement(transformation(origin = {524, 124}, extent = {{10, -10}, {-10, 10}})));
