@@ -15,6 +15,9 @@ model MassFlowDisp_RefArrAndKey00
   //----------------------------------------
   // parameter
   //----------------------------------------
+  parameter Boolean use_y_m_flow=false annotation(
+    Evaluate=true, HideResult=true, choices(checkBox=true));
+  //-----
   parameter String keyString = "aaa";
   parameter Integer sigDigits_m_flow(min = 1) = 4 "Number of significant digits to be shown";
   //-----
@@ -22,6 +25,8 @@ model MassFlowDisp_RefArrAndKey00
   parameter units.MassFlowRate m_flow_Max = 10;
   parameter Real thickArrowMin = 0.001;
   parameter Real thickArrowMax = 40;
+  
+  
   //----------------------------------------
   // variable
   //----------------------------------------
@@ -32,6 +37,8 @@ model MassFlowDisp_RefArrAndKey00
   Real thickArrowBwd;
   Real sizeArrowFwd;
   Real sizeArrowBwd;
+  
+  
   //----------------------------------------
   // Interface
   //----------------------------------------
@@ -39,6 +46,8 @@ model MassFlowDisp_RefArrAndKey00
     Placement(transformation(origin = {-100, 0}, extent = {{-10, -10}, {10, 10}}), iconTransformation(origin = {-100, 0}, extent = {{-10, -10}, {10, 10}})));
   Modelica.Fluid.Interfaces.FluidPort_b port_b(redeclare package Medium = Medium, m_flow(min = 0)) "" annotation(
     Placement(transformation(origin = {100, 0}, extent = {{-10, -10}, {10, 10}}), iconTransformation(origin = {100, 0}, extent = {{-10, -10}, {10, 10}})));
+  Modelica.Blocks.Interfaces.RealOutput y_m_flow if use_y_m_flow  annotation(
+    Placement(transformation(origin = {110, -100}, extent = {{-10, -10}, {10, 10}}), iconTransformation(origin = {110, -96}, extent = {{-10, -10}, {10, 10}})));
   //************************************************************
 equation
   if (0 <= m_flow_vis) then
@@ -61,6 +70,12 @@ equation
   port_a.m_flow = m_flow_vis;
   port_a.h_outflow = inStream(port_b.h_outflow);
   port_b.h_outflow = inStream(port_a.h_outflow);
+  //-------------------------
+  if(use_y_m_flow)then
+    y_m_flow= port_a.m_flow;
+  end if;
+  
+  
 //************************************************************
   annotation(
     defaultComponentName = "VisFlow",

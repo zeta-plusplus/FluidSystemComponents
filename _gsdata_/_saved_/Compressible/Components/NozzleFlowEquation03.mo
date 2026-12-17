@@ -90,7 +90,7 @@ equation
       graphics = {
         Text(origin = {0, -92}, extent = {{-200, 8}, {200, -8}}, textString = "%AmechTot_par"),
         
-        Line(visible = use_u_AmechTot, origin = {-2, 0},   points = {{-28, 100}, {-28, 58}, {32,  -56}}, color = {0, 0, 127}, thickness = 1, arrow = {Arrow.None, Arrow.Half}, arrowSize = 6)
+        Line(visible = use_u_AmechTot, origin = {-2, 0},   points = {{-28, 100}, {-28, 58}, {32,  -56}}, color = {0, 0, 127}, thickness = 2, arrow = {Arrow.None, Arrow.Half}, arrowSize = 8)
       
       }));
     

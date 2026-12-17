@@ -19,8 +19,8 @@ model VolumeVisState_RefArrAndKey01
   // parameter
   //----------------------------------------
   //parameter FluidSystemComponents.Visualizers.Types.SwitchVisState switchVisContour;
-  parameter String keyString_p = "aaa";
-  parameter String keyString_T = "aaa";
+  parameter String keyString_p = "keyString_p";
+  parameter String keyString_T = "keyString_T";
   parameter Boolean use_HeatTransfer = false "= true to use the HeatTransfer model" annotation(
     Dialog(tab = "Assumptions", group = "Heat transfer"));
   parameter Integer nPorts = 0 "Number of ports" annotation(

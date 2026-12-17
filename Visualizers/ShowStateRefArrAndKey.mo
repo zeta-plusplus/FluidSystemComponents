@@ -64,9 +64,9 @@ equation
     Diagram(graphics),
     Icon(graphics = {
       Rectangle(fillColor = {246, 245, 244}, pattern = LinePattern.None,  fillPattern = FillPattern.Solid, borderPattern = BorderPattern.Raised, extent = {{-100, 60}, {100, -60}}), 
-      Text(origin = {0, 80}, extent = {{-100, 10}, {100, -10}}, textString = "%{tytleString}"),
-      Text(origin = {0, -80}, extent = {{-100, 10}, {100, -10}}, textString = "%{keyString_p}"), 
-      Text(origin = {0, -110}, extent = {{-100, 10}, {100, -10}},  textString = "keyString_T"),
+      Text(origin = {0, 82}, extent = {{-100, 8}, {100, -8}}, textString = "%{tytleString}"),
+      Text(origin = {0, -82}, extent = {{-100, 8}, {100, -8}}, textString = "%{keyString_p}"), 
+      Text(origin = {0, -104}, extent = {{-100, 8}, {100, -8}},  textString = "keyString_T"),
       
       Text(origin = {-69, 35}, extent = {{-31, 25}, {31, -25}}, textString = "p=", horizontalAlignment = TextAlignment.Right),
     

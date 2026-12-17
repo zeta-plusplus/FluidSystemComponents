@@ -18,7 +18,7 @@ model MassFlowDisp_RefArrAndKey00
   parameter Boolean use_y_m_flow=false annotation(
     Evaluate=true, HideResult=true, choices(checkBox=true));
   //-----
-  parameter String keyString = "aaa";
+  parameter String keyString = "keyString";
   parameter Integer sigDigits_m_flow(min = 1) = 4 "Number of significant digits to be shown";
   //-----
   parameter units.MassFlowRate m_flow_Min = 0.01;

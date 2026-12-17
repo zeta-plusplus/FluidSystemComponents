@@ -2,3 +2,4 @@ SwitchUnitVisPressure
 SwitchUnitVisTemperature
 SwitchUnitVisMassFlow
 SwitchVisState
+SwitchUnitVisRelDiff

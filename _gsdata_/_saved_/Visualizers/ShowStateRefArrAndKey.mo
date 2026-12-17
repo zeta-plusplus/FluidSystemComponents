@@ -77,7 +77,7 @@ equation
       Text(origin = {37, -25}, extent = {{-63, 25}, {63, -25}}, textString=DynamicSelect("0.0", String(Tvis, significantDigits=sigDigits_T)), horizontalAlignment = TextAlignment.Left)
     
       
-      }, coordinateSystem(extent = {{-100, -60}, {100, 60}})));
+      }, coordinateSystem(preserveAspectRatio = false, extent = {{-100, -60}, {100, 60}})));
   
   
 end ShowStateRefArrAndKey;

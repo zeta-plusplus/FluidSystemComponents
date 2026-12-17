@@ -1,0 +1,41 @@
+within FluidSystemComponents.Visualizers;
+
+model ShowValueRelDIff
+  /*-----------------------------------
+      parameters
+  -----------------------------------*/
+  parameter Boolean use_u_AmechTot=false annotation(
+    Evaluate=true, HideResult=true, choices(checkBox=true));
+  parameter Integer sigDigits = 4;
+  
+  
+  //----------------------------------------
+  // replaceable variables
+  //----------------------------------------
+  replaceable Real value_refA;
+  replaceable Real value_refB;
+  
+  
+  //----------------------------------------
+  // variables
+  //----------------------------------------
+  Real relDiff;
+  
+  //----------------------------------------
+  // interfaces
+  //----------------------------------------
+  Modelica.Blocks.Interfaces.RealInput u_AmechTot if use_u_AmechTot annotation(
+    Placement(transformation(origin = {-60, 120}, extent = {{-20, -20}, {20, 20}}, rotation = -90), iconTransformation(origin = {-30, 110}, extent = {{-10, -10}, {10, 10}}, rotation = -90)));
+  
+  /* ******************************************************************************** */
+equation
+
+  annotation(
+    defaultComponentName = "ShowRelDiff",
+    Diagram,
+    Icon(graphics = {
+      Rectangle(fillColor = {235, 235, 235}, pattern = LinePattern.None,  fillPattern = FillPattern.Solid, borderPattern = BorderPattern.Raised, extent = {{-100, 40}, {100, -40}}), 
+      Text(origin = {0, 60}, extent = {{-100, 10}, {100, -10}}, textString = "%name"),
+      Text(origin = {0, 1}, extent = {{-100, 31}, {100, -31}}, textString=DynamicSelect("0.0", String(relDiff, significantDigits=sigDigits)),  horizontalAlignment = TextAlignment.Left)
+      }, coordinateSystem(extent = {{-100, -40}, {100, 80}})));
+end ShowValueRelDIff;

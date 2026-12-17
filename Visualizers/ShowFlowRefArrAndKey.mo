@@ -44,9 +44,9 @@ equation
     Diagram(graphics),
     Icon(graphics = {
       Rectangle(fillColor = {246, 245, 244}, pattern = LinePattern.None,  fillPattern = FillPattern.Solid, borderPattern = BorderPattern.Raised, extent = {{-120, 40}, {120, -40}}), 
-      Text(origin = {0, 59}, extent = {{-120, 11}, {120, -11}}, textString = "%{tytleString}"),
+      Text(origin = {0, 62}, extent = {{-120, 8}, {120, -8}}, textString = "%{tytleString}"),
       
-      Text(origin = {0, -58}, extent = {{-120, 10}, {120, -10}}, textString = "%{keyString_m_flow}"), 
+      Text(origin = {0, -60}, extent = {{-120, 8}, {120, -8}}, textString = "%{keyString_m_flow}"), 
       
       Text(origin = {-70, 1}, extent = {{-50, 26}, {50, -26}}, textString = "m_flow=", horizontalAlignment = TextAlignment.Right),
     
