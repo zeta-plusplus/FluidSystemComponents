@@ -40,7 +40,7 @@ model FluidNW_ex01_VisState_ex01
     Placement(transformation(origin = {263.667, 108}, extent = {{-8.33333, -5}, {8.33333, 5}}, rotation = -90)));
   Modelica.Blocks.Interaction.Show.RealValue dispTime(significantDigits = 3) annotation(
     Placement(transformation(origin = {41, 60}, extent = {{-9, -6}, {9, 6}})));
-  .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_1_2(redeclare package Medium = fluid1, keyString_p = "vol_1_2.medium.p", nPorts = 3, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour = switchVisContour, keyString_T = "vol_1_2.medium.T", use_y_p = true, use_y_T = true) annotation(
+  .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_1_2(redeclare package Medium = fluid1, keyString_p = "vol_1_2.medium.p", nPorts = 4, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour = switchVisContour, keyString_T = "vol_1_2.medium.T", use_y_p = true, use_y_T = true) annotation(
     Placement(transformation(origin = {212, 81}, extent = {{-10, -10}, {10, 10}})));
   .FluidSystemComponents.Visualizers.VolumeVisState_RefArrAndKey01 Vol_pVis_1_3(redeclare package Medium = fluid1, keyString_p = "vol_1_3.medium.p", nPorts = 3, pContourMax = pContourMax, pContourMin = pContourMin, stringVector = combiTimeTable1.y_column, varVector = combiTimeTable1.y, switchVisContour = switchVisContour, keyString_T = "vol_1_3.medium.T") annotation(
     Placement(transformation(origin = {264, 81}, extent = {{-10, -10}, {10, 10}})));
@@ -62,6 +62,8 @@ model FluidNW_ex01_VisState_ex01
     Placement(transformation(origin = {176, 48}, extent = {{-5, -3}, {5, 3}})));
   ShowDIff ShowDiff(value = Vol_pVis_1_1.y_p, valueBase = Vol_pVis_1_2.y_p)  annotation(
     Placement(transformation(origin = {176, 42}, extent = {{-5, -3}, {5, 3}})));
+  Sensor.TemperatureDispColor00 T_vol_1_2(redeclare package Medium = fluid1, TcontourMin = TcontourMin, TcontourMax = TcontourMax)  annotation(
+    Placement(transformation(origin = {226, 54}, extent = {{-10, -4}, {10, 4}})));
 equation
   dispTime.numberPort = time;
   connect(visMflow_1_0_to_1_1.port_b, Vol_pVis_1_1.ports[1]) annotation(
@@ -94,6 +96,8 @@ equation
     Line(points = {{264, 135.1}, {264, 116.1}}, color = {0, 127, 255}));
   connect(Vol_pVis_1_1.y_p, ShowRelDiff.u_value) annotation(
     Line(points = {{168, 74}, {172, 74}, {172, 51.5}}, color = {0, 0, 127}, pattern = LinePattern.Dash));
+  connect(T_vol_1_2.port, Vol_pVis_1_2.ports[4]) annotation(
+    Line(points = {{216, 54}, {212, 54}, {212, 76}}, color = {0, 127, 255}));
   annotation(
     experiment(StartTime = 0, StopTime = 100, Tolerance = 1e-06, Interval = 0.1),
     Diagram(graphics = {Text(origin = {30, 67}, extent = {{-8, 3}, {8, -3}}, textString = "time="), Text(origin = {54, 60}, extent = {{-3, 3}, {3, -3}}, textString = "[s]"), Text(origin = {41, 40}, extent = {{-31, 5}, {31, -5}}, textString = "Component 
