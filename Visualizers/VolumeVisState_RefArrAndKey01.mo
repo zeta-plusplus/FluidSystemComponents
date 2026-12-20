@@ -117,17 +117,18 @@ equation
     Text(origin = {0, 140}, extent = {{-200, 20}, {200, -20}}, textString = "%{keyString_T}"),
     
     
-    Text(origin = {-60, -230}, extent = {{-50, 30}, {50, -30}}, textString = "p=", horizontalAlignment = TextAlignment.Right),
+    Text(origin = {-70, -230}, extent = {{-50, 30}, {50, -30}}, textString = "p", horizontalAlignment = TextAlignment.Right),
     
-    Text(origin = {105, -230}, extent = {{-95, 30}, {95, -30}}, textString=DynamicSelect("0.0", String(pVis, significantDigits=sigDigits_p)), horizontalAlignment = TextAlignment.Left),
+    Text(origin = {110, -230}, extent = {{-90, 30}, {90, -30}}, textString=DynamicSelect("0.0", String(pVis, significantDigits=sigDigits_p)), horizontalAlignment = TextAlignment.Left),
     
-    Text(origin = {-60, -290}, extent = {{-50, 30}, {50, -30}}, textString = "T=", horizontalAlignment = TextAlignment.Right),
+    Text(origin = {-70, -290}, extent = {{-50, 30}, {50, -30}}, textString = "T", horizontalAlignment = TextAlignment.Right),
     
-    Text(origin = {105, -290}, extent = {{-95, 30}, {95, -30}}, textString=DynamicSelect("0.0", String(Tvis, significantDigits=sigDigits_T)), horizontalAlignment = TextAlignment.Left)
+    Text(origin = {110, -290}, extent = {{-90, 30}, {90, -30}}, textString=DynamicSelect("0.0", String(Tvis, significantDigits=sigDigits_T)), horizontalAlignment = TextAlignment.Left)
     
     }
     ),
     Diagram(graphics
     ));
+
 
 end VolumeVisState_RefArrAndKey01;

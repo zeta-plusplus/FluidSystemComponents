@@ -22,7 +22,7 @@ equation
     pVis = medium.p;
   end if;
 //----------
-  vecRGB = Colors.scalarToColor(pVis, pContourMin, pContourMax, colorMap);
+  vecRGB = Colors.scalarToColor(ports[1].p, pContourMin, pContourMax, colorMap);
   
   
   annotation(

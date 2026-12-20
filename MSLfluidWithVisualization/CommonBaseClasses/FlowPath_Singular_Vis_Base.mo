@@ -9,6 +9,10 @@ model FlowPath_Singular_Vis_Base
   //----------------------------------------
   // parameter
   //----------------------------------------
+  replaceable parameter FluidSystemComponents.Visualizers.Types.SwitchVisState switchVisContour= FluidSystemComponents.Visualizers.Types.SwitchVisState.p annotation(
+    HideResult = true,
+    Dialog(tab = "Visualization", group = "Icon", choicesAllMatching=false));
+  
   parameter Boolean use_y_m_flow=false annotation(
     Evaluate=true, HideResult=true, choices(checkBox=true));
   
@@ -34,7 +38,9 @@ model FlowPath_Singular_Vis_Base
   parameter Modelica.Units.SI.Temperature TcontourMax = 373.15 "" annotation(
     Dialog(tab = "Visualization", group = "Temperature"));
   //-----
-  parameter Integer significantDigits_m_flow(min = 1) = 4 "Number of significant digits to be shown" annotation(
+  parameter FluidSystemComponents.Visualizers.Types.SwitchUnitVisMassFlow switchUnitMflow = FluidSystemComponents.Visualizers.Types.SwitchUnitVisMassFlow.kg_per_s annotation(
+    Dialog(tab = "Visualization", group = "mass flow"));
+  parameter Integer sigDigits_m_flow(min = 1) = 4 "Number of significant digits to be shown" annotation(
     Dialog(tab = "Visualization", group = "mass flow"));
   parameter units.MassFlowRate m_flow_Min = 0.01 annotation(
     Dialog(tab = "Visualization", group = "mass flow"));

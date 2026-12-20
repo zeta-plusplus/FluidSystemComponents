@@ -9,7 +9,7 @@ model Volume_Vis_Base
   //----------------------------------------
   // parameter
   //----------------------------------------
-  replaceable parameter FluidSystemComponents.Visualizers.Types.SwitchVisState switchVisContour annotation(
+  replaceable parameter FluidSystemComponents.Visualizers.Types.SwitchVisState switchVisContour= FluidSystemComponents.Visualizers.Types.SwitchVisState.p annotation(
     HideResult = true,
     Dialog(tab = "Visualization", group = "Icon", choicesAllMatching=false));
   //-----

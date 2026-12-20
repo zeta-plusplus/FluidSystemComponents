@@ -9,6 +9,9 @@ model FlowPath_Singular_Vis_Base
   //----------------------------------------
   // parameter
   //----------------------------------------
+  parameter Boolean use_y_m_flow=false annotation(
+    Evaluate=true, HideResult=true, choices(checkBox=true));
+  
   parameter Real colorMap[:, 3] = Colors.ColorMaps.jet() annotation(
     HideResult = true,
     Dialog(tab = "Visualization", group = "Icon"));
@@ -59,6 +62,14 @@ model FlowPath_Singular_Vis_Base
   Real thickArrowBwd;
   Real sizeArrowFwd;
   Real sizeArrowBwd;
+  
+  
+  //----------------------------------------
+  // Interface
+  //----------------------------------------
+  Modelica.Blocks.Interfaces.RealOutput y_m_flow if use_y_m_flow  annotation(
+    Placement(transformation(origin = {110, -100}, extent = {{-10, -10}, {10, 10}}), iconTransformation(origin = {150, -100}, extent = {{-10, -10}, {10, 10}})));
+  
 equation
   
 //----------
