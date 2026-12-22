@@ -41,9 +41,9 @@ equation
     Icon(coordinateSystem(preserveAspectRatio = false),
       graphics = {
         
-        Text(origin = {-70, 170}, extent = {{-50, 30}, {50, -30}}, textString = "T", horizontalAlignment = TextAlignment.Right),
+        Text(origin = {-70, -230}, extent = {{-50, 30}, {50, -30}}, textString = "T", horizontalAlignment = TextAlignment.Right),
         
-        Text(origin = {110, 170}, extent = {{-90, 30}, {90, -30}}, textString=DynamicSelect("0.0", String(T, significantDigits=sigDigits_T)), horizontalAlignment = TextAlignment.Left)
+        Text(origin = {110, -230}, extent = {{-90, 30}, {90, -30}}, textString=DynamicSelect("0.0", String(T, significantDigits=sigDigits_T)), horizontalAlignment = TextAlignment.Left)
         
       }
     ));
