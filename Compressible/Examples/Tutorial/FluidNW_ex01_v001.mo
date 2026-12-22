@@ -8,7 +8,7 @@ model FluidNW_ex01_v001
   parameter units.Volume volStd = 0.1;
   parameter Modelica.Units.SI.Pressure pContourMin = -50*1000 "";
   parameter Modelica.Units.SI.Pressure pContourMax = 1000*1000 "";
-  parameter units.Temperature TcontourMin(displayUnit = "K") = 500 "";
+  parameter units.Temperature TcontourMin(displayUnit = "K") = 100 "";
   parameter units.Temperature TcontourMax(displayUnit = "K") = 800 "";
   parameter units.MassFlowRate m_flow_Min = 0.0001;
   parameter units.MassFlowRate m_flow_Max = 0.1;
@@ -41,7 +41,7 @@ model FluidNW_ex01_v001
   Modelica.Fluid.Sources.Boundary_pT boundary_0_2(redeclare package Medium = fluid1, T(displayUnit = "K") = 200, nPorts = 1, p = 100*1000, use_p_in = true) annotation(
     Placement(transformation(origin = {294, 214}, extent = {{-10, -10}, {10, 10}})));
   .FluidSystemComponents.Compressible.Components.NozzleFlowEquation03 rst_1_1_to_1_2(redeclare package Medium = fluid1, AmechTot_par = Modelica.Constants.pi/4*0.02^2, pContourMin = pContourMin, pContourMax = pContourMax, TcontourMin = TcontourMin, m_flow_Min = m_flow_Min, m_flow_Max = m_flow_Max, thickArrowMin = thickArrowMin, thickArrowMax = thickArrowMax) annotation(
-    Placement(transformation(origin = {240, 124}, extent = {{-20, -11}, {20, 11}})));
+    Placement(transformation(origin = {239, 124}, extent = {{-20, -11}, {20, 11}})));
   Modelica.Fluid.Vessels.ClosedVolume vol_1_3(redeclare package Medium = fluid1, V = volStd, nPorts = 3, use_portsData = false) annotation(
     Placement(transformation(origin = {414, 120}, extent = {{-10, -10}, {10, 10}})));
   .FluidSystemComponents.Compressible.Components.NozzleFlowEquation03 rst_0_3_to_1_3(redeclare package Medium = fluid1, AmechTot_par = Modelica.Constants.pi/4*0.005^2, pContourMin = pContourMin, pContourMax = pContourMax, TcontourMin = TcontourMin, m_flow_Min = m_flow_Min, m_flow_Max = m_flow_Max, thickArrowMin = thickArrowMin, thickArrowMax = thickArrowMax) annotation(
@@ -72,6 +72,8 @@ model FluidNW_ex01_v001
     Placement(transformation(origin = {460, 124}, extent = {{-20, -11}, {20, 11}})));
   Modelica.Blocks.Sources.Ramp ramp_rst_0_1_to_1_1(height = 0.9*Modelica.Constants.pi/4*0.01^2, duration = 10, offset = 0.1*Modelica.Constants.pi/4*0.01^2, startTime = 80)  annotation(
     Placement(transformation(origin = {212, 173}, extent = {{5, -5}, {-5, 5}})));
+  MSLfluidWithVisualization.Sensors.TemperatureTwoPort temperature(redeclare package Medium = fluid1, TcontourMin = TcontourMin, TcontourMax = TcontourMax)  annotation(
+    Placement(transformation(origin = {278, 124}, extent = {{-8, -8}, {8, 8}})));
 equation
   connect(ramp_p0.y, firstOrder_p0.u) annotation(
     Line(points = {{154, 263}, {154, 255}}, color = {0, 0, 127}));
@@ -86,7 +88,7 @@ equation
   connect(rst_0_2_to_1_2.port_a, boundary_0_2.ports[1]) annotation(
     Line(points = {{304, 184}, {304, 211.143}}, color = {0, 127, 255}));
   connect(rst_1_1_to_1_2.port_a, vol_1_1.ports[1]) annotation(
-    Line(points = {{226, 124}, {184, 124}, {184, 110}}, color = {0, 127, 255}));
+    Line(points = {{225, 124}, {184, 124},  {184, 110}}, color = {0, 127, 255}));
   connect(rst_0_3_to_1_3.port_a, boundary_0_3.ports[1]) annotation(
     Line(points = {{414, 184}, {414, 211.143}}, color = {0, 127, 255}));
   connect(rst_1_2_to_1_3.port_a, vol_1_2.ports[1]) annotation(
@@ -107,12 +109,10 @@ equation
     Line(points = {{536, 132}, {544, 132}, {544, 154}}, color = {0, 0, 127}));
   connect(rst_1_0_to_1_1.port_b, vol_1_1.ports[2]) annotation(
     Line(points = {{154, 124}, {184, 124}, {184, 110}}, color = {0, 127, 255}));
-  connect(rst_1_1_to_1_2.port_b, vol_1_2.ports[2]) annotation(
-    Line(points = {{254, 124}, {304, 124}, {304, 110}}, color = {0, 127, 255}));
   connect(rst_0_1_to_1_1.port_b, vol_1_1.ports[3]) annotation(
-    Line(points = {{184, 154}, {184, 110}}, color = {0, 127, 255}));
-  connect(rst_0_2_to_1_2.port_b, vol_1_2.ports[3]) annotation(
-    Line(points = {{304, 156}, {304, 110}}, color = {0, 127, 255}));
+    Line(points = {{184, 154}, {184,  110}}, color = {0, 127, 255}));
+  connect(rst_0_2_to_1_2.port_b, vol_1_2.ports[2]) annotation(
+    Line(points = {{304, 156}, {304,   110}}, color = {0, 127, 255}));
   connect(boundary_1_4.ports[1], rst_1_3_to_1_4.port_b) annotation(
     Line(points = {{514, 124}, {474, 124}}, color = {0, 127, 255}));
   connect(rst_1_2_to_1_3.port_b, vol_1_3.ports[1]) annotation(
@@ -123,6 +123,10 @@ equation
     Line(points = {{414, 156}, {414, 110}}, color = {0, 127, 255}));
   connect(ramp_rst_0_1_to_1_1.y, rst_0_1_to_1_1.u_AmechTot) annotation(
     Line(points = {{206.5, 173}, {196, 173}}, color = {0, 0, 127}));
+  connect(temperature.port_b, vol_1_2.ports[3]) annotation(
+    Line(points = {{282, 124}, {304, 124}, {304, 110}}, color = {0, 127, 255}));
+  connect(temperature.port_a, rst_1_1_to_1_2.port_b) annotation(
+    Line(points = {{274, 124}, {253, 124}}, color = {0, 127, 255}));
   annotation(
     Diagram(coordinateSystem(extent = {{0, 0}, {600, 300}})),
     experiment(StartTime = 0, StopTime = 100, Tolerance = 1e-06, Interval = 0.01),

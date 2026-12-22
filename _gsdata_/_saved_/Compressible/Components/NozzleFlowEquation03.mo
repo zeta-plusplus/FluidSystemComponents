@@ -88,9 +88,14 @@ equation
     defaultComponentName = "Restriction",
     Icon(
       graphics = {
-        Text(origin = {0, -92}, extent = {{-200, 8}, {200, -8}}, textString = "%AmechTot_par"),
+        Text(origin = {28, -87}, extent = {{-110, 11}, {110, -11}}, textString = "%AmechTot_par", horizontalAlignment = TextAlignment.Left),
         
-        Line(visible = use_u_AmechTot, origin = {-2, 0},   points = {{-28, 100}, {-28, 58}, {32,  -56}}, color = {0, 0, 127}, thickness = 2, arrow = {Arrow.None, Arrow.Half}, arrowSize = 8)
+        Line(visible = use_u_AmechTot, origin = {-2, 0},   points = {{-28, 100}, {-28, 58}, {32,  -56}}, color = {0, 0, 127}, thickness = 2, arrow = {Arrow.None, Arrow.Half}, arrowSize = 8),
+        
+        Text(origin = {-114, -87}, extent = {{-20, 13}, {20, -13}}, textString = "Amech", horizontalAlignment = TextAlignment.Left),
+        
+        Text(origin = {-55, 87}, extent = {{-45, 13}, {45, -13}}, textString = "m_flow", horizontalAlignment = TextAlignment.Right), 
+        Text(origin = {75, 85}, extent = {{-65, 15}, {65, -15}}, textString=DynamicSelect("0.0", String(m_flow_vis, significantDigits=sigDigits_m_flow)),  horizontalAlignment = TextAlignment.Left)
       
       }));
     
