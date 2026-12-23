@@ -28,7 +28,7 @@ model FluidNW_ex01_v001
     Placement(transformation(origin = {154, 244}, extent = {{-10, -10}, {10, 10}}, rotation = -90)));
   .FluidSystemComponents.Compressible.Components.NozzleFlowEquation03 rst_0_1_to_1_1(redeclare package Medium = fluid1, AmechTot_par = Modelica.Constants.pi/4*0.01^2, pContourMin = pContourMin, pContourMax = pContourMax, TcontourMin = TcontourMin, m_flow_Min = m_flow_Min, m_flow_Max = m_flow_Max, thickArrowMin = thickArrowMin, thickArrowMax = thickArrowMax, use_u_AmechTot = true) annotation(
     Placement(transformation(origin = {183.974, 168.413}, extent = {{-20.587, -10.9737}, {20.587, 10.9737}}, rotation = -90)));
-  Modelica.Fluid.Vessels.ClosedVolume vol_1_2(redeclare package Medium = fluid1, V = volStd, nPorts = 3, use_portsData = false) annotation(
+  Modelica.Fluid.Vessels.ClosedVolume vol_1_2(redeclare package Medium = fluid1, V = volStd, nPorts = 4, use_portsData = false) annotation(
     Placement(transformation(origin = {304, 120}, extent = {{-10, -10}, {10, 10}})));
   Modelica.Fluid.Vessels.ClosedVolume vol_1_1(redeclare package Medium = fluid1, V = volStd, nPorts = 3, use_portsData = false) annotation(
     Placement(transformation(origin = {184, 120}, extent = {{-10, -10}, {10, 10}})));
@@ -74,6 +74,8 @@ model FluidNW_ex01_v001
     Placement(transformation(origin = {212, 173}, extent = {{5, -5}, {-5, 5}})));
   MSLfluidWithVisualization.Sensors.TemperatureTwoPort temperature(redeclare package Medium = fluid1, TcontourMin = TcontourMin, TcontourMax = TcontourMax)  annotation(
     Placement(transformation(origin = {278, 124}, extent = {{-8, -8}, {8, 8}})));
+  MSLfluidWithVisualization.Sensors.Pressure p_vol_1_2(pContourMin = pContourMin, pContourMax = pContourMax, redeclare package Medium = fluid1)  annotation(
+    Placement(transformation(origin = {304, 95}, extent = {{-9,9}, {9, - 9}}, rotation = -0)));
 equation
   connect(ramp_p0.y, firstOrder_p0.u) annotation(
     Line(points = {{154, 263}, {154, 255}}, color = {0, 0, 127}));
@@ -127,6 +129,8 @@ equation
     Line(points = {{282, 124}, {304, 124}, {304, 110}}, color = {0, 127, 255}));
   connect(temperature.port_a, rst_1_1_to_1_2.port_b) annotation(
     Line(points = {{274, 124}, {253, 124}}, color = {0, 127, 255}));
+  connect(p_vol_1_2.port, vol_1_2.ports[4]) annotation(
+    Line(points = {{304, 99.5}, {304, 110}}, color = {0, 127, 255}));
   annotation(
     Diagram(coordinateSystem(extent = {{0, 0}, {600, 300}})),
     experiment(StartTime = 0, StopTime = 100, Tolerance = 1e-06, Interval = 0.01),
